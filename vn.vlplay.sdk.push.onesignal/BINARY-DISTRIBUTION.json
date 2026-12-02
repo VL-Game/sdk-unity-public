@@ -1,0 +1,41 @@
+{
+  "format": "precompiled-managed-plugins",
+  "compilerUnity": "6000.0.85f1",
+  "assemblies": [
+    {
+      "package": "onesignal",
+      "variant": "Editor",
+      "assembly": "VLPlay.Sdk.Push.OneSignal",
+      "sha256": "d37eafa8d4b177533849ee2c56797e0df9558a67824a73eaf404763146f8c7b7",
+      "bytes": 4096
+    },
+    {
+      "package": "onesignal",
+      "variant": "EditorIos",
+      "assembly": "VLPlay.Sdk.Push.OneSignal",
+      "sha256": "d37eafa8d4b177533849ee2c56797e0df9558a67824a73eaf404763146f8c7b7",
+      "bytes": 4096
+    },
+    {
+      "package": "onesignal",
+      "variant": "Android",
+      "assembly": "VLPlay.Sdk.Push.OneSignal",
+      "sha256": "d37eafa8d4b177533849ee2c56797e0df9558a67824a73eaf404763146f8c7b7",
+      "bytes": 4096
+    },
+    {
+      "package": "onesignal",
+      "variant": "Ios",
+      "assembly": "VLPlay.Sdk.Push.OneSignal",
+      "sha256": "d37eafa8d4b177533849ee2c56797e0df9558a67824a73eaf404763146f8c7b7",
+      "bytes": 4096
+    },
+    {
+      "package": "onesignal",
+      "variant": "Unsupported",
+      "assembly": "VLPlay.Sdk.Push.OneSignal",
+      "sha256": "d37eafa8d4b177533849ee2c56797e0df9558a67824a73eaf404763146f8c7b7",
+      "bytes": 4096
+    }
+  ]
+}

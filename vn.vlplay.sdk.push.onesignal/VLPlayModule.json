@@ -1,0 +1,9 @@
+{
+    "schemaVersion": 1,
+    "module": "onesignal",
+    "moduleVersion": "0.1.0",
+    "runtimeAssembly": "VLPlay.Sdk.Push.OneSignal",
+    "bootstrapType": "VLPlay.Modules.OneSignal.OneSignalModuleBootstrap",
+    "compatibleCore": ">=1.7.0 <2.0.0",
+    "dependenciesFile": "Editor/VLPlayOneSignalDependencies.xml"
+}

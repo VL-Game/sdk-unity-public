@@ -1,0 +1,21 @@
+{
+  "name": "vn.vlplay.sdk.push.onesignal",
+  "version": "0.1.0",
+  "displayName": "VLPlay — OneSignal push module",
+  "description": "OneSignal push for the VLPlay Unity SDK: declares the OneSignal Android SDK and iOS pod the native VLPlay SDK soft-links, turns on the iOS Push Notifications capability, and tells the core the vendor is in the build. Needs vn.vlplay.sdk 1.7.0 or later.",
+  "unity": "2021.3",
+  "dependencies": {
+    "vn.vlplay.sdk": "1.7.0"
+  },
+  "keywords": [
+    "vlplay",
+    "onesignal",
+    "push",
+    "notifications"
+  ],
+  "author": {
+    "name": "VL Play",
+    "email": "dev@vlplay.vn",
+    "url": "https://sdk.vlplay.vn"
+  }
+}

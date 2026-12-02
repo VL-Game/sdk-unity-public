@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- External Dependency Manager for Unity (EDM4U) manifest of the VLPlay OneSignal module.
+     Moved out of the core's Editor/VLPlaySDKDependencies.xml in core 1.7.0: the native
+     VLPlay SDK 1.10.0 soft-links OneSignal, so a game without this package builds and runs
+     with the feature off. Keep these pins in lockstep with the vendored native SDK. -->
+<dependencies>
+  <androidPackages>
+    <!-- OneSignal Android SDK — the pin the native VLPlay AAR (1.10.0) compiles against (compileOnly). OneSignal 5.x registers for FCM through its own Firebase app: it needs no google-services.json (measured on the native side, 09/11). -->
+    <androidPackage spec="com.onesignal:OneSignal:5.1.10" />
+  </androidPackages>
+  <iosPods>
+    <!-- OneSignalXCFramework — exact pin of the native VLPlay xcframework (1.10.0). Ships PREBUILT DYNAMIC xcframeworks; the core's post-processor keeps `use_frameworks!` dynamic (FBSDK in the core needs it too) so they are embedded. -->
+    <iosPod name="OneSignalXCFramework" version="5.5.1" />
+  </iosPods>
+</dependencies>
