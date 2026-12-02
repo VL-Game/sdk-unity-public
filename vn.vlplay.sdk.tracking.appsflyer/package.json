@@ -1,0 +1,21 @@
+{
+  "name": "vn.vlplay.sdk.tracking.appsflyer",
+  "version": "0.1.0",
+  "displayName": "VLPlay — AppsFlyer tracking module",
+  "description": "AppsFlyer attribution, OneLink and VLPlaySDK.LogEvent for the VLPlay Unity SDK: declares the AppsFlyer Android SDK and iOS pod the native VLPlay SDK soft-links, and tells the core the vendor is in the build. Needs vn.vlplay.sdk 1.7.0 or later.",
+  "unity": "2021.3",
+  "dependencies": {
+    "vn.vlplay.sdk": "1.7.0"
+  },
+  "keywords": [
+    "vlplay",
+    "appsflyer",
+    "tracking",
+    "onelink"
+  ],
+  "author": {
+    "name": "VL Play",
+    "email": "dev@vlplay.vn",
+    "url": "https://sdk.vlplay.vn"
+  }
+}

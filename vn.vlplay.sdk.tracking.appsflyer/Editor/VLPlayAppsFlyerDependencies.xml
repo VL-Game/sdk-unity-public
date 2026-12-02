@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- External Dependency Manager for Unity (EDM4U) manifest of the VLPlay AppsFlyer module.
+     Moved out of the core's Editor/VLPlaySDKDependencies.xml in core 1.7.0: the native
+     VLPlay SDK 1.10.0 soft-links AppsFlyer, so a game without this package builds and runs
+     with the feature off. Keep these pins in lockstep with the vendored native SDK. -->
+<dependencies>
+  <androidPackages>
+    <!-- AppsFlyer Android SDK — the pin the native VLPlay AAR (1.10.0) compiles against (compileOnly). -->
+    <androidPackage spec="com.appsflyer:af-android-sdk:6.14.0" />
+  </androidPackages>
+  <iosPods>
+    <!-- AppsFlyerFramework — the constraint the native VLPlay xcframework (1.10.0) is built against. Its default subspec is a STATIC xcframework; the core's Podfile hook links it into UnityFramework only. -->
+    <iosPod name="AppsFlyerFramework" version="~&gt; 6.18" />
+  </iosPods>
+</dependencies>

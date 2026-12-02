@@ -1,0 +1,41 @@
+{
+  "format": "precompiled-managed-plugins",
+  "compilerUnity": "6000.0.85f1",
+  "assemblies": [
+    {
+      "package": "appsflyer",
+      "variant": "Editor",
+      "assembly": "VLPlay.Sdk.Tracking.AppsFlyer",
+      "sha256": "615224da5339c08ec7635adfc845a520a5dab74df7d866b1c59d5fe16752488d",
+      "bytes": 4096
+    },
+    {
+      "package": "appsflyer",
+      "variant": "EditorIos",
+      "assembly": "VLPlay.Sdk.Tracking.AppsFlyer",
+      "sha256": "615224da5339c08ec7635adfc845a520a5dab74df7d866b1c59d5fe16752488d",
+      "bytes": 4096
+    },
+    {
+      "package": "appsflyer",
+      "variant": "Android",
+      "assembly": "VLPlay.Sdk.Tracking.AppsFlyer",
+      "sha256": "615224da5339c08ec7635adfc845a520a5dab74df7d866b1c59d5fe16752488d",
+      "bytes": 4096
+    },
+    {
+      "package": "appsflyer",
+      "variant": "Ios",
+      "assembly": "VLPlay.Sdk.Tracking.AppsFlyer",
+      "sha256": "615224da5339c08ec7635adfc845a520a5dab74df7d866b1c59d5fe16752488d",
+      "bytes": 4096
+    },
+    {
+      "package": "appsflyer",
+      "variant": "Unsupported",
+      "assembly": "VLPlay.Sdk.Tracking.AppsFlyer",
+      "sha256": "615224da5339c08ec7635adfc845a520a5dab74df7d866b1c59d5fe16752488d",
+      "bytes": 4096
+    }
+  ]
+}
