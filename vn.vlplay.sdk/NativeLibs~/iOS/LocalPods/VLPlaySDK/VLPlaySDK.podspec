@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name         = 'VLPlaySDK'
-  s.version      = '1.9.8'
+  s.version      = '1.10.0'
   s.summary      = 'VLPlaySDK core — prebuilt xcframework consumed as a binary (Unity wrapper vendored pod).'
   s.description  = <<-DESC
     Binary-distribution podspec for the core variant of VLPlaySDK, vendored inside
@@ -22,9 +22,10 @@ Pod::Spec.new do |s|
   s.swift_versions        = ['5.0']
 
   # The prebuilt binary. Since native 1.5.0 this is a STATIC framework (U-6):
-  # it bakes ZERO vendor classes — AppsFlyer / FirebaseCore / GoogleSignIn
-  # arrive through the s.dependency list below and CocoaPods resolves exactly
-  # one copy for the whole app, which is the point of the split. On ≤1.4.5 the
+  # it bakes ZERO vendor classes — GoogleSignIn and FBSDK arrive through the
+  # s.dependency list below (AppsFlyer / OneSignal / FirebaseCore through the
+  # Unity modules, see there) and CocoaPods resolves exactly one copy for the
+  # whole app, which is the point of the split. On ≤1.4.5 the
   # binary was dynamic with those baked in; do not mix this podspec with an old
   # xcframework or vice versa. (ZMJTipView was a fourth such dependency until
   # native 1.5.1 dropped it — it declared an iOS 8.0 deployment target, below
@@ -57,14 +58,17 @@ Pod::Spec.new do |s|
     'AuthenticationServices', 'CoreTelephony',
   ]
 
-  # Every dependency the binary links against — since 1.5.0 NONE of them is
-  # baked in, so all must resolve here. Constraints mirror the source podspec
-  # (vlgame-sdk-ios/VLPlaySDK.podspec); keep them in lockstep on re-vendor.
+  # Every dependency the binary links against unconditionally — since 1.5.0
+  # NONE of them is baked in, so all must resolve here. Constraints mirror the
+  # source podspec (vlgame-sdk-ios/VLPlaySDK.podspec); keep them in lockstep on
+  # re-vendor.
   s.dependency 'FBSDKCoreKit',         '~> 18.0'
   s.dependency 'FBSDKLoginKit',        '~> 18.0'
   s.dependency 'FBSDKShareKit',        '~> 18.0'
-  s.dependency 'OneSignalXCFramework', '5.5.1'
-  s.dependency 'AppsFlyerFramework',   '~> 6.18'
-  s.dependency 'FirebaseCore',         '~> 12.12'
   s.dependency 'GoogleSignIn',         '~> 9.1'
+  # Since native 1.10.0 (Unity core 1.7.0) the binary SOFT-LINKS AppsFlyerFramework,
+  # OneSignalXCFramework and FirebaseCore (NSClassFromString, no link-time symbol):
+  # each pod comes from its Unity module's EDM4U file (vn.vlplay.sdk.tracking.appsflyer,
+  # vn.vlplay.sdk.push.onesignal, vn.vlplay.sdk.firebase), and a build without it runs
+  # with that feature off. Declaring them here again would pull them into every game.
 end

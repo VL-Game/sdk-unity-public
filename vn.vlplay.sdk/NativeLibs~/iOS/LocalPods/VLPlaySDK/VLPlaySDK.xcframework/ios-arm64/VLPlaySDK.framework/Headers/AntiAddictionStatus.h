@@ -12,6 +12,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface AntiAddictionStatus : NSObject
 
+@property (nonatomic, readonly) BOOL ageDeclarationRequired;
+/// A negative value means the response did not include the interval. Zero disables the reminder.
+@property (nonatomic, readonly) NSInteger healthReminderIntervalMinutes;
+
 @property (nonatomic, copy, readonly) NSString *ageGroup; // "underage", "teen", "adult"
 @property (nonatomic, assign, readonly) NSInteger totalPlayedTodayMinutes;
 @property (nonatomic, assign, readonly) NSInteger remainingMinutesToday;

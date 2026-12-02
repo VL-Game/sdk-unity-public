@@ -2,7 +2,9 @@
 
 Unity wrapper for the VLPlay native SDKs — auth, IAP, ads (IAA), FAB, anti-addiction (Decree 147), push. Auth, IAP, FAB, anti-addiction and push are a **thin C# bridge** over the released native binaries ([vlgame-sdk-android](https://github.com/VL-Game/vlgame-sdk-android) AAR + [vlgame-sdk-ios](https://github.com/VL-Game/vlgame-sdk-ios) xcframework). IAA is the deliberate exception from 1.6.0: the selected ad network's official Unity plugin runs mediation, while the VLPlay C# core owns reward tickets, CMS gates, reconciliation and ad events; the native ads manager stays off in every Unity build.
 
-> **Unity 1.6.4 (2026-11-04), native 1.9.8.** AdMob module **0.1.1** (unchanged) uses Google Mobile Ads Unity plugin **11.3.0**. `VLPlayAccount.BindSocial("apple")` returns `-3` before any screen opens (signing in with Apple is unchanged); a guest upgrade needs a verified email or phone and is otherwise refused with `1100`; the iOS Podfile hook removes only complete duplicated static-framework arguments, so names such as `MTGSDKBanner` stay intact (re-export the iOS project). The Play Mode mock is compiled only into Editor assemblies. The Unity 6000.0.85f1 release checks compile typed Android and iOS hosts against the packaged DLLs. Each game still needs its own device, OAuth, IAP and server-reward acceptance. Read [the upgrade checklist](https://sdk-docs.vlplay.vn/docs/integration/unity/upgrade-1.6.0) before replacing a 1.4.4 or 1.5.x package.
+> **Unity 1.7.0 (2026-12-02), native 1.10.0.** AppsFlyer, OneSignal and Firebase are the modules `vn.vlplay.sdk.tracking.appsflyer`, `vn.vlplay.sdk.push.onesignal` and `vn.vlplay.sdk.firebase` (0.1.0); the core no longer declares them, so a game adds the module of every vendor it uses. `VLPlayPurchaseRequest.roleName` carries the character name of each purchase. AdMob module **0.1.1** is unchanged. See the CHANGELOG and [the vendor modules](https://sdk-docs.vlplay.vn/docs/integration/unity/installation#vendor-modules).
+
+> **Previous release: Unity 1.6.4 (2026-11-04), native 1.9.8.** AdMob module **0.1.1** (unchanged) uses Google Mobile Ads Unity plugin **11.3.0**. `VLPlayAccount.BindSocial("apple")` returns `-3` before any screen opens (signing in with Apple is unchanged); a guest upgrade needs a verified email or phone and is otherwise refused with `1100`; the iOS Podfile hook removes only complete duplicated static-framework arguments, so names such as `MTGSDKBanner` stay intact (re-export the iOS project). The Play Mode mock is compiled only into Editor assemblies. The Unity 6000.0.85f1 release checks compile typed Android and iOS hosts against the packaged DLLs. Each game still needs its own device, OAuth, IAP and server-reward acceptance. Read [the upgrade checklist](https://sdk-docs.vlplay.vn/docs/integration/unity/upgrade-1.6.0) before replacing a 1.4.4 or 1.5.x package.
 
 > **Previous release: Unity 1.6.2 (2026-10-31), native 1.9.6** — minified Android builds keep `SdkConfig`; a Minify-on Release build passes R8 on Unity 6000.0.85f1; the iOS Podfile hook raises every Pod below iOS 15.0 for Xcode 27.
 
@@ -111,9 +113,10 @@ VLPlaySDK.SignIn();                                // opens the native login pop
 | Path | What |
 |---|---|
 | `Runtime/` | C# facade (`VLPlaySDK`, `VLPlayEvents`, `VLPlaySettings`) + per-platform bridges |
-| `Runtime/Plugins/Android/VLPlaySDK.aar` | Native Android SDK (core v1.9.8) — stable filename, swap for per-game variants |
+| `Runtime/Plugins/Android/VLPlaySDK.aar` | Native Android SDK (core; native 1.10.0) — stable filename |
 | `Runtime/Plugins/iOS/VLPlayUnityBridge.mm` | extern-C bridge compiled into the Unity-iPhone target |
-| `NativeLibs~/iOS/LocalPods/VLPlaySDK/` | Vendored binary pod: `VLPlaySDK.xcframework` (core v1.9.8) + podspec — injected into the EDM4U Podfile by the build post-processor (U1) |
+| `NativeLibs~/iOS/LocalPods/VLPlaySDK/` | Vendored binary pod: `VLPlaySDK.xcframework` (core; native 1.10.0, signed) + podspec — injected into the EDM4U Podfile by the build post-processor (U1) |
+| `Providers~/vn.vlplay.sdk.{tracking.appsflyer,push.onesignal,firebase}` | From 1.7.0: the vendor modules — each its own UPM package with its EDM4U file and a registering bootstrap |
 | `Editor/VLPlaySDKDependencies.xml` | EDM4U manifest (Android maven deps + iOS pods) |
 
 ## Ads (IAA)
@@ -182,4 +185,4 @@ The iOS UI resources need no separate step: since native v1.1.6 the xcframework 
 Verify on the binary rather than the source tree — `javap -classpath <aar>/classes.jar` for the
 Android API surface, `nm -U` + the shipped `Headers/` for the iOS selectors.
 
-Unity **1.6.3 and 1.6.4** pin **native v1.9.8** (iOS `ff5c80b` / Android `c82c7af`). Previous Unity 1.6.2 vendors native 1.9.6. Native 1.9.8 handles first-top-up error `1100` by asking the player to link a verified email or phone. A charged receipt uses `reconcile-receipt`; it does not need account linking. Keep purchases pending until server delivery is confirmed; do not grant items from a local failure or ask the player to buy again.
+Unity **1.7.0** pins **native v1.10.0** (iOS `90b4ac0` / Android `80d12ad`). Unity **1.6.3 and 1.6.4** pin **native v1.9.8** (iOS `ff5c80b` / Android `c82c7af`). Previous Unity 1.6.2 vendors native 1.9.6. Native 1.9.8 handles first-top-up error `1100` by asking the player to link a verified email or phone. A charged receipt uses `reconcile-receipt`; it does not need account linking. Keep purchases pending until server delivery is confirmed; do not grant items from a local failure or ask the player to buy again.

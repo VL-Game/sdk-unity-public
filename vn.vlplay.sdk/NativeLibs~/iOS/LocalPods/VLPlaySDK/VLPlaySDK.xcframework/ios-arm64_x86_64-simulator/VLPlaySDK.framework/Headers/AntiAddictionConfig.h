@@ -19,6 +19,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface AntiAddictionConfig : NSObject
 
+@property (nonatomic, readonly) NSInteger healthReminderIntervalMinutes;
+
 @property (nonatomic, assign, readonly) BOOL enabled;
 @property (nonatomic, assign, readonly) NSInteger underageMaxMinutesPerDay;
 @property (nonatomic, assign, readonly) NSInteger underageMaxMinutesPerSession;

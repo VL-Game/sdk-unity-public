@@ -6,47 +6,23 @@
 	<dict>
 		<key>AppAuthCore_Privacy.bundle/Info.plist</key>
 		<data>
-		dbPrcNYilPMaVXImGfJ1Wgyul/8=
+		sqhSjGi0EJ5pCmrZ2CPs3D2MXk4=
 		</data>
 		<key>AppAuthCore_Privacy.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
 		MCDRptixYfA+qALBX9b4uxq3rwo=
 		</data>
-		<key>AppsFlyerLib_Privacy.bundle/Info.plist</key>
-		<data>
-		e/D6yM9ZS9vUWTWn82wqjdp1YDQ=
-		</data>
-		<key>AppsFlyerLib_Privacy.bundle/PrivacyInfo.xcprivacy</key>
-		<data>
-		FVd29iSBeK1BUVwZVLnf3el6GyY=
-		</data>
 		<key>FBLPromises_Privacy.bundle/Info.plist</key>
 		<data>
-		LX0u2LpitoUcKWPNGpQcgyYViAM=
+		qOKINqw2xALMkD1mzB6amEzTZNs=
 		</data>
 		<key>FBLPromises_Privacy.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
 		ZajnvEs/MYRS3X4TPLAhBWi8mc4=
 		</data>
-		<key>FirebaseCoreInternal_Privacy.bundle/Info.plist</key>
-		<data>
-		mkQxVX2cuvFdRNCAf+SFf7RTepQ=
-		</data>
-		<key>FirebaseCoreInternal_Privacy.bundle/PrivacyInfo.xcprivacy</key>
-		<data>
-		ifoThrqbbqoLG4yjAruMQRaf0Dw=
-		</data>
-		<key>FirebaseCore_Privacy.bundle/Info.plist</key>
-		<data>
-		+lHxGIaBvbIvIKlVZRd07WtU4DQ=
-		</data>
-		<key>FirebaseCore_Privacy.bundle/PrivacyInfo.xcprivacy</key>
-		<data>
-		sa2OhFlqdCIyz9oV7fUdDKWzFL0=
-		</data>
 		<key>GTMAppAuth_Privacy.bundle/Info.plist</key>
 		<data>
-		NJ/aPMVLq8XxPkZZlXfA9RlchCw=
+		mp+D1oTmWyNid5AhXNwVHtkBXGc=
 		</data>
 		<key>GTMAppAuth_Privacy.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -54,7 +30,7 @@
 		</data>
 		<key>GTMSessionFetcher_Core_Privacy.bundle/Info.plist</key>
 		<data>
-		hNcreicK+tCrAzBBPVh+VoIsP0o=
+		Hc8P6QbcGk5OatoRraN5vFml524=
 		</data>
 		<key>GTMSessionFetcher_Core_Privacy.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -62,7 +38,7 @@
 		</data>
 		<key>GoogleSignIn.bundle/Info.plist</key>
 		<data>
-		0AMB8H/74Kf1u1amzJBN7EIKEXw=
+		4f2YdCVyfp0YDu8RrFKrY1R9qPw=
 		</data>
 		<key>GoogleSignIn.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -428,7 +404,7 @@
 		</dict>
 		<key>GoogleUtilities_Privacy.bundle/Info.plist</key>
 		<data>
-		+8/SljNYXmzM8UnceY/ns1hQv+Y=
+		yorNmgxtmsAsM2yyhD15GKNridQ=
 		</data>
 		<key>GoogleUtilities_Privacy.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -436,15 +412,15 @@
 		</data>
 		<key>Headers/AntiAddictionConfig.h</key>
 		<data>
-		9OEkPIJc4/HDz9JTc0vAhgdrP60=
+		oDx/MSUntdOuWA8sG66WsN5lVSc=
 		</data>
 		<key>Headers/AntiAddictionManager.h</key>
 		<data>
-		7AiBksbx54DJZYmoQMW0muClCUA=
+		1Fk1LK/aXvpB0Z/y1Uz37JdI6pY=
 		</data>
 		<key>Headers/AntiAddictionStatus.h</key>
 		<data>
-		VSvo37gBRmFzxWBdhsi0fEcoayA=
+		vHeNDDmxV7JCPgTuUxg8Skp3TMA=
 		</data>
 		<key>Headers/AppsFlyerHelper.h</key>
 		<data>
@@ -452,11 +428,11 @@
 		</data>
 		<key>Headers/Constants.h</key>
 		<data>
-		EOYFKQorkgXCX4VHa2xPDmD9WoU=
+		WqjyNOWNFym4LEB6Zc4r9k5PKRc=
 		</data>
 		<key>Headers/Global.h</key>
 		<data>
-		tG9MxE+7Jtc+RnlzvVuNMwPp7LI=
+		eFD8RMGLx/oCgkDNwX1+w1qNdP0=
 		</data>
 		<key>Headers/MailTableCell.h</key>
 		<data>
@@ -512,15 +488,15 @@
 		</data>
 		<key>Headers/VLPlaySDK-Swift.h</key>
 		<data>
-		5eFdtaD7yS36aicuZw3Sk2LNXeM=
+		JkTuYcMjAQGGAXH+7vXsgzRAv1I=
 		</data>
 		<key>Headers/VLPlaySDK.h</key>
 		<data>
-		vrO5x0TgUilGG5YhFKlGO9AcCZ0=
+		+FaJsiHElnH1DWry9vmB7b5gS8g=
 		</data>
 		<key>Headers/VLPlaySDKManager.h</key>
 		<data>
-		4lfb2qbHnfzI+UQof2T14991IgE=
+		DbVhf8SkI8D/gliMXC2xTJk0bcY=
 		</data>
 		<key>Headers/VLPlaySdkConfig.h</key>
 		<data>
@@ -530,9 +506,17 @@
 		<data>
 		SGCl6dSalEbsMY8HSUjG8DY01rY=
 		</data>
+		<key>Headers/VLPlayTracking.h</key>
+		<data>
+		PKWX+ANK+4pfs/tASmq8lGv3j6E=
+		</data>
+		<key>Headers/VLPlayTrackingIdentityObservation.h</key>
+		<data>
+		u3o9hY0NA68inmY2HX8NKJcehSQ=
+		</data>
 		<key>Info.plist</key>
 		<data>
-		zFL+yFqwoJQdtVVkI3IzAjJhaeA=
+		7YG36D/oSQOvQQmS2+6L17+53Yk=
 		</data>
 		<key>Modules/VLPlaySDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -540,19 +524,19 @@
 		</data>
 		<key>Modules/VLPlaySDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		3TwW+35txUQ/dJKkl+Rya1LBJIA=
+		u7EadffhR4Gi4Qo4g1BJwXcg0VM=
 		</data>
 		<key>Modules/VLPlaySDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		whb/H5u20/Q1YkQbi2uLxrZDwFQ=
+		bVYuV8wFLVSQXsn93YJNh5c2sdc=
 		</data>
 		<key>Modules/VLPlaySDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		3TwW+35txUQ/dJKkl+Rya1LBJIA=
+		u7EadffhR4Gi4Qo4g1BJwXcg0VM=
 		</data>
 		<key>Modules/VLPlaySDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		Yz88SXuUJ3WpF9FGHtPr5IDQUzY=
+		b3fws8CiCr6RDguNzaUtoLkNJlw=
 		</data>
 		<key>Modules/VLPlaySDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -560,19 +544,19 @@
 		</data>
 		<key>Modules/VLPlaySDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		5AL8C0yrL7fNxoulSj1iB5Ra1SI=
+		GTgxnXLwMzNlEiMY9b9cFe7LIKM=
 		</data>
 		<key>Modules/VLPlaySDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		J/IQhFuRLrl8zETM2QwVnlN7sUo=
+		Bq73ssrrtVrY+Ys5zBc9kuRo3gE=
 		</data>
 		<key>Modules/VLPlaySDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		5AL8C0yrL7fNxoulSj1iB5Ra1SI=
+		GTgxnXLwMzNlEiMY9b9cFe7LIKM=
 		</data>
 		<key>Modules/VLPlaySDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		lcEhv4BFl2GoknMhf+xqQAgTHLU=
+		v48nA+h0XALGIawrksZueXqZ5kA=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -597,11 +581,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			dbPrcNYilPMaVXImGfJ1Wgyul/8=
+			sqhSjGi0EJ5pCmrZ2CPs3D2MXk4=
 			</data>
 			<key>hash2</key>
 			<data>
-			Fa4oty8XJE2UmNpfTK3wbM80Lgdbc4VnuKFy5mbMAco=
+			8wUBvfqWGqYxZsJ2p2tCLU8ZcMbnjowFgL4ib9FcM1k=
 			</data>
 		</dict>
 		<key>AppAuthCore_Privacy.bundle/PrivacyInfo.xcprivacy</key>
@@ -615,37 +599,15 @@
 			Wt6WL6rqHt273QbEz4qHLOxVT2TFWgDgATYATTeOHO0=
 			</data>
 		</dict>
-		<key>AppsFlyerLib_Privacy.bundle/Info.plist</key>
-		<dict>
-			<key>hash</key>
-			<data>
-			e/D6yM9ZS9vUWTWn82wqjdp1YDQ=
-			</data>
-			<key>hash2</key>
-			<data>
-			/efIbkFGXjVguP056fh0HZ5JgrlUdr/01aEuCk+nUt8=
-			</data>
-		</dict>
-		<key>AppsFlyerLib_Privacy.bundle/PrivacyInfo.xcprivacy</key>
-		<dict>
-			<key>hash</key>
-			<data>
-			FVd29iSBeK1BUVwZVLnf3el6GyY=
-			</data>
-			<key>hash2</key>
-			<data>
-			likWDNPz2n8nbgQ4EH206tbgT461DNLeaj5Brpz2PTM=
-			</data>
-		</dict>
 		<key>FBLPromises_Privacy.bundle/Info.plist</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			LX0u2LpitoUcKWPNGpQcgyYViAM=
+			qOKINqw2xALMkD1mzB6amEzTZNs=
 			</data>
 			<key>hash2</key>
 			<data>
-			IPOacWTGKepCd9o/uAYinCDfculQHEvyBSQy1g/6kIA=
+			FrhSGFMrNUkIMkiU8wUusJav+N55qvt1LEMXMUHA+rk=
 			</data>
 		</dict>
 		<key>FBLPromises_Privacy.bundle/PrivacyInfo.xcprivacy</key>
@@ -659,59 +621,15 @@
 			dLDNcvwjwe8wLyLuJ1P2GBfNxa8P96fy0GMrUk+4rOo=
 			</data>
 		</dict>
-		<key>FirebaseCoreInternal_Privacy.bundle/Info.plist</key>
-		<dict>
-			<key>hash</key>
-			<data>
-			mkQxVX2cuvFdRNCAf+SFf7RTepQ=
-			</data>
-			<key>hash2</key>
-			<data>
-			x7W+bDW1WsKK1IDc9byQ2PwY/nTWUdCx1d2JLhYUaHA=
-			</data>
-		</dict>
-		<key>FirebaseCoreInternal_Privacy.bundle/PrivacyInfo.xcprivacy</key>
-		<dict>
-			<key>hash</key>
-			<data>
-			ifoThrqbbqoLG4yjAruMQRaf0Dw=
-			</data>
-			<key>hash2</key>
-			<data>
-			W3/peUI97ePgivwppC8A9ghiddxUioTCl3QjWGPu0+8=
-			</data>
-		</dict>
-		<key>FirebaseCore_Privacy.bundle/Info.plist</key>
-		<dict>
-			<key>hash</key>
-			<data>
-			+lHxGIaBvbIvIKlVZRd07WtU4DQ=
-			</data>
-			<key>hash2</key>
-			<data>
-			5wojr8Dy1QEN4HViBGW5mz7eelkJfgdYcwOiN2Y4dB8=
-			</data>
-		</dict>
-		<key>FirebaseCore_Privacy.bundle/PrivacyInfo.xcprivacy</key>
-		<dict>
-			<key>hash</key>
-			<data>
-			sa2OhFlqdCIyz9oV7fUdDKWzFL0=
-			</data>
-			<key>hash2</key>
-			<data>
-			EeMfX2tg6A69WQFUn85QQ/mvPmg/h0AilFAAtAUwbD8=
-			</data>
-		</dict>
 		<key>GTMAppAuth_Privacy.bundle/Info.plist</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			NJ/aPMVLq8XxPkZZlXfA9RlchCw=
+			mp+D1oTmWyNid5AhXNwVHtkBXGc=
 			</data>
 			<key>hash2</key>
 			<data>
-			qqYLDKQC6CtvZZhx+DDF0EXPymyiCgVUkw0qTEqvw9Q=
+			RaqkZ7qJoYXvv8mTxqrm30xjjU16wr+W8LkOImwpw7I=
 			</data>
 		</dict>
 		<key>GTMAppAuth_Privacy.bundle/PrivacyInfo.xcprivacy</key>
@@ -729,11 +647,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			hNcreicK+tCrAzBBPVh+VoIsP0o=
+			Hc8P6QbcGk5OatoRraN5vFml524=
 			</data>
 			<key>hash2</key>
 			<data>
-			x3NYqBcFxaDwOhhDfWtK13pnaE1Ux8KzpjJlYQGb6hE=
+			cS8ErBrNOzrs6X9teO6qJZGVnPlvQuOSBSTav/ua47A=
 			</data>
 		</dict>
 		<key>GTMSessionFetcher_Core_Privacy.bundle/PrivacyInfo.xcprivacy</key>
@@ -751,11 +669,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			0AMB8H/74Kf1u1amzJBN7EIKEXw=
+			4f2YdCVyfp0YDu8RrFKrY1R9qPw=
 			</data>
 			<key>hash2</key>
 			<data>
-			+98xc7FiDO4C4KcJOJ5Q9ObJm8L4ulqn6PK7KXuwmpg=
+			qhw/WjN/s0cZoS8Y0WiqhBQQ+Io0aoQJtqQkVRTdHKg=
 			</data>
 		</dict>
 		<key>GoogleSignIn.bundle/PrivacyInfo.xcprivacy</key>
@@ -1311,11 +1229,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			+8/SljNYXmzM8UnceY/ns1hQv+Y=
+			yorNmgxtmsAsM2yyhD15GKNridQ=
 			</data>
 			<key>hash2</key>
 			<data>
-			KDjI0FBMMFzUPii68xNyR3i/UkEe+KXcej1jt+UPxR8=
+			BWXXeMPyFCe9K+U14DaQqJwsTWA6fvKXQ9lnx2KKPUU=
 			</data>
 		</dict>
 		<key>GoogleUtilities_Privacy.bundle/PrivacyInfo.xcprivacy</key>
@@ -1333,33 +1251,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			9OEkPIJc4/HDz9JTc0vAhgdrP60=
+			oDx/MSUntdOuWA8sG66WsN5lVSc=
 			</data>
 			<key>hash2</key>
 			<data>
-			yMZAZN97djSKAbyocSBnOWVdUMoDVBpmbNHZTEXnXUk=
+			n79th3LT1F70MtDDGDgBsBw8z53Pt+KcmdHwl/bC2ec=
 			</data>
 		</dict>
 		<key>Headers/AntiAddictionManager.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			7AiBksbx54DJZYmoQMW0muClCUA=
+			1Fk1LK/aXvpB0Z/y1Uz37JdI6pY=
 			</data>
 			<key>hash2</key>
 			<data>
-			PCSBtwBgfFnwUYxOeEjeX1YTpbFxYBNfgdwpx1RJ6NI=
+			z04x57DFADSeRM6Npu9QCOWVid5bkxbWo4s0mCBeTlA=
 			</data>
 		</dict>
 		<key>Headers/AntiAddictionStatus.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			VSvo37gBRmFzxWBdhsi0fEcoayA=
+			vHeNDDmxV7JCPgTuUxg8Skp3TMA=
 			</data>
 			<key>hash2</key>
 			<data>
-			OTFabDdrpQC7ty6JHwsWQhInou9wKUaBIrz70WQtfoM=
+			EUCiZ5djHO8HjF4DR68U1sO8+EWYW2wyV84iSZZZ5D4=
 			</data>
 		</dict>
 		<key>Headers/AppsFlyerHelper.h</key>
@@ -1377,22 +1295,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			EOYFKQorkgXCX4VHa2xPDmD9WoU=
+			WqjyNOWNFym4LEB6Zc4r9k5PKRc=
 			</data>
 			<key>hash2</key>
 			<data>
-			XCvfod3cvQtYu0ih/ApSEM97Qfizi8oAqScZhZZgcDs=
+			AuYcwyVhbo/DdPuqO2p3g1DJRogyv6UCjyDikFVWRKY=
 			</data>
 		</dict>
 		<key>Headers/Global.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			tG9MxE+7Jtc+RnlzvVuNMwPp7LI=
+			eFD8RMGLx/oCgkDNwX1+w1qNdP0=
 			</data>
 			<key>hash2</key>
 			<data>
-			SJNYFJng3UYpIkFmskD8JxiD5Wo5Qv9gQK9Qucb9wgM=
+			kyALmXkphwz5zM2rexkS7XbqVfjxeaVpuW96usgFezA=
 			</data>
 		</dict>
 		<key>Headers/MailTableCell.h</key>
@@ -1542,33 +1460,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			5eFdtaD7yS36aicuZw3Sk2LNXeM=
+			JkTuYcMjAQGGAXH+7vXsgzRAv1I=
 			</data>
 			<key>hash2</key>
 			<data>
-			pGngH3iEgoq3Wmv/SKFgY8LTkYmZh+BNpZy/3XVGdsA=
+			5L+aM9f9xfBvo5rRVTT2MQsH9oqspBbyoL+8Hx3hkR8=
 			</data>
 		</dict>
 		<key>Headers/VLPlaySDK.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			vrO5x0TgUilGG5YhFKlGO9AcCZ0=
+			+FaJsiHElnH1DWry9vmB7b5gS8g=
 			</data>
 			<key>hash2</key>
 			<data>
-			O7NnZBQ2urDw1fmkgXJ57iReeUHzOXfGeoj9F5+J9HM=
+			97Xq1diY3jTIYQj/Dh+05LNrDpNX50UHqEi4zZj8kac=
 			</data>
 		</dict>
 		<key>Headers/VLPlaySDKManager.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			4lfb2qbHnfzI+UQof2T14991IgE=
+			DbVhf8SkI8D/gliMXC2xTJk0bcY=
 			</data>
 			<key>hash2</key>
 			<data>
-			UglKV/qJvkvVT/s58+CkioLFk+m1vXJKb9nbK79rOLU=
+			xbzejutn1r9w+/EcrTkJRybSgif3rosxbLpUUd3u3Wc=
 			</data>
 		</dict>
 		<key>Headers/VLPlaySdkConfig.h</key>
@@ -1593,6 +1511,28 @@
 			2344ckB9OiCE5jkIhloupqrm67rhx8Kl5oB+D3fldSQ=
 			</data>
 		</dict>
+		<key>Headers/VLPlayTracking.h</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			PKWX+ANK+4pfs/tASmq8lGv3j6E=
+			</data>
+			<key>hash2</key>
+			<data>
+			c1g0goujow6+heq/MW5PJDBnjI+uuVBFVAsIB6gGxVE=
+			</data>
+		</dict>
+		<key>Headers/VLPlayTrackingIdentityObservation.h</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			u3o9hY0NA68inmY2HX8NKJcehSQ=
+			</data>
+			<key>hash2</key>
+			<data>
+			C3d2wSEfFzvaCXSeU0MJerS0LgmwrAb776V8tT8csW8=
+			</data>
+		</dict>
 		<key>Modules/VLPlaySDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash</key>
@@ -1608,44 +1548,44 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			3TwW+35txUQ/dJKkl+Rya1LBJIA=
+			u7EadffhR4Gi4Qo4g1BJwXcg0VM=
 			</data>
 			<key>hash2</key>
 			<data>
-			ihDgQRCpfyQKdXFWCCS4lCchK9Pv7GslJ7k7Zj4G82M=
+			QmUSpyNL4CDAcLWPaRDMEyJcHnFwxoqXvJCiAvZgSV8=
 			</data>
 		</dict>
 		<key>Modules/VLPlaySDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			whb/H5u20/Q1YkQbi2uLxrZDwFQ=
+			bVYuV8wFLVSQXsn93YJNh5c2sdc=
 			</data>
 			<key>hash2</key>
 			<data>
-			PUKXGke7G9pw0pH5Fx4tyZ+zDvoXC8BodmgNdiHWGX8=
+			cjnSGSqkGBNV69H0a/pipzM0ERo3uDYn2GjzWbjCu3Q=
 			</data>
 		</dict>
 		<key>Modules/VLPlaySDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			3TwW+35txUQ/dJKkl+Rya1LBJIA=
+			u7EadffhR4Gi4Qo4g1BJwXcg0VM=
 			</data>
 			<key>hash2</key>
 			<data>
-			ihDgQRCpfyQKdXFWCCS4lCchK9Pv7GslJ7k7Zj4G82M=
+			QmUSpyNL4CDAcLWPaRDMEyJcHnFwxoqXvJCiAvZgSV8=
 			</data>
 		</dict>
 		<key>Modules/VLPlaySDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			Yz88SXuUJ3WpF9FGHtPr5IDQUzY=
+			b3fws8CiCr6RDguNzaUtoLkNJlw=
 			</data>
 			<key>hash2</key>
 			<data>
-			YNWN8Rlbjcc09VeXxrUSxmDMuxyfEYQQMuMF4jMnsNE=
+			O89QWfeSMrU5Wae+eDE5jvuiyDsmifacpYbmRUejDB0=
 			</data>
 		</dict>
 		<key>Modules/VLPlaySDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
@@ -1663,44 +1603,44 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			5AL8C0yrL7fNxoulSj1iB5Ra1SI=
+			GTgxnXLwMzNlEiMY9b9cFe7LIKM=
 			</data>
 			<key>hash2</key>
 			<data>
-			+NacYhKEqkG/pYp96TL0DkNCSERq4VayTCD9yudB8nQ=
+			DbdmaaHYtAGhlflvImQljWfodG53Tk9lQs1yHkRVRcI=
 			</data>
 		</dict>
 		<key>Modules/VLPlaySDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			J/IQhFuRLrl8zETM2QwVnlN7sUo=
+			Bq73ssrrtVrY+Ys5zBc9kuRo3gE=
 			</data>
 			<key>hash2</key>
 			<data>
-			x3PfVfvOKwxL1t9L8OA1lDwswxu419GT8vFK2kCazF4=
+			Nm0rEhrGsgHqoa4Q2q3VSQPYUo/VjFXms7ezZvcgZ80=
 			</data>
 		</dict>
 		<key>Modules/VLPlaySDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			5AL8C0yrL7fNxoulSj1iB5Ra1SI=
+			GTgxnXLwMzNlEiMY9b9cFe7LIKM=
 			</data>
 			<key>hash2</key>
 			<data>
-			+NacYhKEqkG/pYp96TL0DkNCSERq4VayTCD9yudB8nQ=
+			DbdmaaHYtAGhlflvImQljWfodG53Tk9lQs1yHkRVRcI=
 			</data>
 		</dict>
 		<key>Modules/VLPlaySDK.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			lcEhv4BFl2GoknMhf+xqQAgTHLU=
+			v48nA+h0XALGIawrksZueXqZ5kA=
 			</data>
 			<key>hash2</key>
 			<data>
-			iqB+ENLXAG3MMQKr+svaZwJuVpEKffvS5A1xUmxXhG4=
+			hAy+9Ywroy31KDXIu4rjJZaOQCkXAYDQitjXR8goSMA=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

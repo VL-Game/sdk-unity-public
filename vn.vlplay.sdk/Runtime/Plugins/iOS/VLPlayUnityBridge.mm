@@ -877,7 +877,7 @@ static UIViewController* VLPTopViewController(void) {
 // missing delivery target) must also reply and remove the observer.
 void VLPlayUnity_Purchase(int requestId, const char* productId, const char* productName,
                           long long amountVND, bool isConsumable, const char* extraData,
-                          const char* roleId, const char* serverGameId) {
+                          const char* roleId, const char* serverGameId, const char* roleName) {
 #if VLP_HAS_SDK
     if (!productId || strlen(productId) == 0) {
         VLPSendPurchaseReply(requestId, VLPOutcomeFailed, nil, nil, NO,
@@ -910,6 +910,7 @@ void VLPlayUnity_Purchase(int requestId, const char* productId, const char* prod
                            extraData:(extraData ? [NSString stringWithUTF8String:extraData] : @"")
                               roleID:(roleId ? [NSString stringWithUTF8String:roleId] : @"")
                         serverGameID:(serverGameId ? [NSString stringWithUTF8String:serverGameId] : @"")
+                            roleName:(roleName ? [NSString stringWithUTF8String:roleName] : @"")
                     parentController:VLPTopViewController()
                   purchaseCompletion:^(BOOL status, BOOL deliveryPending, NSError* _Nullable error) {
                       // Notification observer order is unspecified. Wait one main-queue turn
@@ -934,6 +935,7 @@ void VLPlayUnity_Purchase(int requestId, const char* productId, const char* prod
                       });
                   }];
 #else
+    (void)roleName;
     (void)productName; (void)amountVND; (void)isConsumable; (void)extraData; (void)productId;
     (void)roleId; (void)serverGameId;
     VLPSendPurchaseReply(requestId, VLPOutcomeFailed, nil, nil, NO,

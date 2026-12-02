@@ -17,6 +17,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)antiAddictionDidLoadConfig:(AntiAddictionConfig *)config;
 - (void)antiAddictionDidReceiveStatus:(AntiAddictionStatus *)status;
 @optional
+- (void)antiAddictionDidBecomeActive;
+- (void)antiAddictionHealthReminderDue;
 /// SDK-internal (the SDK is this delegate). A polled status names the session it was fetched
 /// for, so a kick acts on that session only — never on a player who signed in after the poll
 /// went out. When implemented it is called instead of -antiAddictionDidReceiveStatus: for polls.
@@ -36,6 +38,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)startSession;
 - (void)stopSession;
 - (void)checkStatusNow;
+- (void)declareAge:(NSString *)dob forSession:(NSUInteger)session completion:(void (^)(BOOL saved))completion;
 
 #pragma mark - Warning popup state
 

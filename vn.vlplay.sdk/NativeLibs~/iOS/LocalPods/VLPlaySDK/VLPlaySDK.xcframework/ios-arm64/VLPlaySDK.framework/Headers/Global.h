@@ -17,7 +17,13 @@ NS_ASSUME_NONNULL_BEGIN
 // handleSignInResponse: chokepoint to fire the right AppsFlyer event
 // (sdk_login_completed vs sdk_register_completed vs sdk_third_login_completed).
 // Callers set this immediately before triggering the auth network call;
-// handleSignInResponse: resets it to Unknown after consuming.
+// handleSignInResponse: resets it to Unknown after consuming. Auto-login tags
+// AutoLogin before it starts, and a failed one can leave it set, so the native
+// login popup resets it to Unknown when it is presented and again on each
+// Facebook / Google / Apple tap. The legacy XIB login screen (reached after
+// deleting the account from the old account screen) does not reset it; the
+// sign-in before the deletion has already consumed it, so it is Unknown there.
+// Untagged Facebook / Google / Apple sign-ins count as Social.
 typedef NS_ENUM(NSInteger, VLPlayAuthFlow) {
     VLPlayAuthFlowUnknown   = 0,
     VLPlayAuthFlowLogin,

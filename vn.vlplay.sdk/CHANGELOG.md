@@ -1,5 +1,49 @@
 # Changelog
 
+## [1.7.0] — 2026-12-02
+
+Bundles the released VLPlay Android and iOS SDKs **1.10.0** (iOS signed by VIET LONG GAME PLAY,
+462B6755C9). Built with Unity 6000.0.85f1.
+
+- **AppsFlyer, OneSignal and Firebase leave the core package.** Each is a UPM module beside
+  `vn.vlplay.sdk` (`Providers~/`, version **0.1.0**), carrying its own EDM4U file:
+  `vn.vlplay.sdk.tracking.appsflyer` (`com.appsflyer:af-android-sdk:6.14.0`, `AppsFlyerFramework ~> 6.18`),
+  `vn.vlplay.sdk.push.onesignal` (`com.onesignal:OneSignal:5.1.10`, `OneSignalXCFramework 5.5.1`) and
+  `vn.vlplay.sdk.firebase` (`com.google.firebase:firebase-analytics:21.5.1`, `FirebaseCore ~> 12.12`).
+  `Editor/VLPlaySDKDependencies.xml` drops those six lines (22 Android packages left) and the local
+  podspec drops the three `s.dependency` lines. A game that uses a vendor adds its module; a game
+  that does not, ships without it. Upgrading from 1.6.x with nothing added = a build without
+  AppsFlyer, OneSignal and Firebase.
+- Vendors **native 1.10.0**, which soft-links the three vendors (Android AAR sha256 `66840a2c…`,
+  iOS xcframework zip sha256 `fac05ed0…`): one identity/OTP form, config recovery, Facebook hidden
+  when the CMS App ID is empty, OTP recovery after 1056/429/1057/1080.
+- Each module registers with the core from `[RuntimeInitializeOnLoadMethod(SubsystemRegistration)]`
+  through `VLPlayModules.Register`, which only the three module assemblies may call
+  (`InternalsVisibleTo`); every module assembly is `[assembly: AlwaysLinkAssembly]`.
+- Without the AppsFlyer module: `VLPlaySDK.LogEvent` does nothing and logs one line;
+  `IsFeatureEnabled(VLPlayFeature.AppsFlyerTracking)` is `false` whatever the CMS says;
+  `VLPlaySettings.oneLinkDomains` declares no Associated Domains / App Links filter (the build warns).
+  `Init()` logs one line naming the modules in the build.
+- Without the OneSignal module the iOS build writes no Push Notifications capability
+  (`aps-environment`). `use_frameworks!` stays dynamic in every build: FBSDK (core) needs it too.
+  iOS Append preserves game capabilities. An existing Push entitlement logs a warning when
+  OneSignal is absent. If a OneLink domain added by VLPlay is no longer requested, use
+  **Replace** or a new folder.
+- Without the Firebase module the Android build writes no Firebase resources from
+  `androidGoogleServicesJsonPath` (OneSignal does not need them). iOS still copies
+  `GoogleService-Info.plist` when one is set: Google Sign-In reads `CLIENT_ID` and the URL scheme
+  `REVERSED_CLIENT_ID` from it. With the module but no plist on iOS the build warns (FirebaseCore
+  raises at launch without one).
+- `VLPlaySettings.iosGoogleReversedClientId` sets the Google callback URL scheme for iOS builds
+  that use the CMS client ID without a Firebase plist. An empty field uses the plist scheme.
+- The build refuses a module manifest that does not match the core's catalog, two copies of one
+  module, a module for another core, and a bootstrap that did not compile into its own assembly.
+  The Android dependency check and the inspector require each present module's Gradle dependency.
+- `tools/build-binary-packages.mjs` compiles the three modules like the AdMob one.
+- AdMob module 0.1.1 is unchanged.
+- Add `VLPlayPurchaseRequest.roleName` and forward it through both native bridges. The name
+  is captured with each purchase target. Blank uses UpdateGameInfo only for the same role/server.
+
 ## [1.6.4] — 2026-11-04
 
 - Compile the Play Mode mock only in Unity Editor assemblies. Player DLLs omit the

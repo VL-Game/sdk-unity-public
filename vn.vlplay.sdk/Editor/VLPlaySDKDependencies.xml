@@ -5,7 +5,11 @@
      must be declared). Keep in sync when bumping the native AAR.
      iOS: ONLY the deps NOT statically baked into VLPlaySDK.xcframework
      (SVProgressHUD is already inside
-     the binary — re-declaring them duplicates symbols at link). -->
+     the binary — re-declaring them duplicates symbols at link).
+     Since core 1.7.0 (native 1.10.0 soft-links them) AppsFlyer, OneSignal and Firebase are NOT
+     declared here: each comes with its own module package (vn.vlplay.sdk.tracking.appsflyer,
+     vn.vlplay.sdk.push.onesignal, vn.vlplay.sdk.firebase), whose Editor/*Dependencies.xml EDM4U
+     reads like this one. -->
 <dependencies>
   <androidPackages>
     <androidPackage spec="androidx.multidex:multidex:2.0.1" />
@@ -22,14 +26,11 @@
     <androidPackage spec="com.google.android.gms:play-services-ads-identifier:18.0.1" />
     <androidPackage spec="com.google.android.gms:play-services-appset:16.0.2" />
     <androidPackage spec="com.android.installreferrer:installreferrer:2.2" />
-    <androidPackage spec="com.appsflyer:af-android-sdk:6.14.0" />
     <!-- LOCKSTEP with the vendored AAR: native 1.7.0 compiles against Billing 9.1.0.
          The AAR is prebuilt, so resolving an older line still builds green and only
          fails when a player taps buy (8.x changed queryProductDetailsAsync). Bump this
          whenever the vendored native bumps it. -->
     <androidPackage spec="com.android.billingclient:billing:9.1.0" />
-    <androidPackage spec="com.onesignal:OneSignal:5.1.10" />
-    <androidPackage spec="com.google.firebase:firebase-analytics:21.5.1" />
     <androidPackage spec="com.squareup.okhttp3:okhttp:4.12.0" />
     <androidPackage spec="com.google.guava:guava:33.0.0-android" />
     <androidPackage spec="com.google.code.gson:gson:2.10.1" />
@@ -53,13 +54,10 @@
     <iosPod name="FBSDKCoreKit" version="~&gt; 18.0" />
     <iosPod name="FBSDKLoginKit" version="~&gt; 18.0" />
     <iosPod name="FBSDKShareKit" version="~&gt; 18.0" />
-    <iosPod name="OneSignalXCFramework" version="5.5.1" />
     <!-- Since native 1.5.0 (U-6 static split) the xcframework bakes NO vendor
-         code — these four resolve from CocoaPods like everything else. They are
+         code — GoogleSignIn resolves from CocoaPods like everything else. It is
          also s.dependency of the local binary podspec; keep both lists in
-         lockstep (same trap as FBSDK/OneSignal above). -->
-    <iosPod name="AppsFlyerFramework" version="~&gt; 6.18" />
-    <iosPod name="FirebaseCore" version="~&gt; 12.12" />
+         lockstep (same trap as FBSDK above). -->
     <iosPod name="GoogleSignIn" version="~&gt; 9.1" />
     <!-- The VLPlaySDK binary itself is a LOCAL pod (NativeLibs~/iOS/LocalPods/VLPlaySDK)
          injected by the U1 build post-processor — a static path can't be declared

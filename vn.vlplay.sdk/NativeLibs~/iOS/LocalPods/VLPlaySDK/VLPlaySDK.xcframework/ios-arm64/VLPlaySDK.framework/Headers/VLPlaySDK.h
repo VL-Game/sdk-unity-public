@@ -17,6 +17,8 @@
 #import <VLPlaySDK/VIDUser.h>
 #import <VLPlaySDK/VLPlayDemoMode.h>
 #import <VLPlaySDK/AppsFlyerHelper.h>
+#import <VLPlaySDK/VLPlayTracking.h>
+#import <VLPlaySDK/VLPlayTrackingIdentityObservation.h>
 #import <VLPlaySDK/Global.h>
 #import <VLPlaySDK/VLPlayEventLogging.h>
 #import <VLPlaySDK/AntiAddictionManager.h>

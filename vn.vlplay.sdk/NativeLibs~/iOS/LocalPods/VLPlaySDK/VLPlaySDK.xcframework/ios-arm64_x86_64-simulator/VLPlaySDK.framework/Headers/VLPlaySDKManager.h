@@ -534,8 +534,10 @@ static NSInteger const kVLPlayPurchaseErrorMissingDeliveryTarget = -4;
        `error.userInfo[@"message"]` as given. Without `chargeRetained` the refusal came before the
        sheet — nothing was charged; the SDK offered the recovery bind and the player taps Buy again
        afterwards. With `error.userInfo[@"chargeRetained"] == @YES` Apple HAS charged: the SDK keeps
-       the transaction unfinished and delivers it after the account is linked — never ask the player
-       to buy again. `error.code == 1001` means the session ended behind the recovery bind.
+       the transaction unfinished because receipt reconciliation could not confirm it. From 1.9.8,
+       charged-receipt recovery uses `reconcile-receipt` and does not require account linking.
+       Never ask the player to buy again or grant items from this error.
+       `error.code == 1001` means the session ended behind the recovery bind.
  */
 - (void)purchasePackageWithProductId:(NSString *)productId
                          productName:(nullable NSString *)productName
@@ -570,6 +572,20 @@ static NSInteger const kVLPlayPurchaseErrorMissingDeliveryTarget = -4;
                            extraData:(nullable NSString *)extraData
                               roleID:(nullable NSString *)roleID
                         serverGameID:(nullable NSString *)serverGameID
+                    parentController:(nullable UIViewController *)parentController
+                  purchaseCompletion:(nullable void (^)(BOOL status,
+                                                        BOOL deliveryPending,
+                                                        NSError * _Nullable error))purchaseCompletion NS_AVAILABLE_IOS(8_0);
+
+/*! @brief Buy with a per-sale character name. Blank uses UpdateGameInfo only for the same role/server. */
+- (void)purchasePackageWithProductId:(NSString *)productId
+                         productName:(nullable NSString *)productName
+                              amount:(NSInteger)amount
+                        isConsumable:(BOOL)isConsumable
+                           extraData:(nullable NSString *)extraData
+                              roleID:(nullable NSString *)roleID
+                        serverGameID:(nullable NSString *)serverGameID
+                            roleName:(nullable NSString *)roleName
                     parentController:(nullable UIViewController *)parentController
                   purchaseCompletion:(nullable void (^)(BOOL status,
                                                         BOOL deliveryPending,
@@ -634,6 +650,9 @@ typedef void (^VLPlayRestoreCompletionBlock)(NSInteger restoredCount, NSError * 
         disabled) in the CMS map are sent, under their mapped name, (2) the
         master tracking toggle (`features.appsFlyerTracking`) is honored, and
         (3) events fired before SDK init are queued and replayed.
+        AppsFlyer is optional: without the `AppsFlyerFramework` pod in the app the
+        event is not sent to AppsFlyer (the SDK logs once at launch that AppsFlyer
+        is not in the build); other registered tracking providers still receive it.
  @param eventName AppsFlyer event name. Required, non-empty.
  @param values    Event values (AF param keys → values). May be nil.
  */
@@ -810,7 +829,9 @@ typedef void (^VLPlayRestoreCompletionBlock)(NSInteger restoredCount, NSError * 
         Requires the game target to declare the OneLink domain under Associated
         Domains (`applinks:<subdomain>.onelink.me`); the SDK cannot add an
         entitlement on the host's behalf.
- @return YES when AppsFlyer consumed the activity.
+ @return YES when AppsFlyer consumed the activity (or holds it until AppsFlyer
+         starts). NO when the activity is not a web link, or when AppsFlyer is not
+         in the build (no `AppsFlyerFramework` pod) — handle the link yourself then.
  */
 + (BOOL)handleApplication:(UIApplication *)application
      continueUserActivity:(NSUserActivity *)userActivity
