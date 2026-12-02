@@ -1,0 +1,9 @@
+{
+    "schemaVersion": 1,
+    "module": "firebase",
+    "moduleVersion": "0.1.0",
+    "runtimeAssembly": "VLPlay.Sdk.Firebase",
+    "bootstrapType": "VLPlay.Modules.Firebase.FirebaseModuleBootstrap",
+    "compatibleCore": ">=1.7.0 <2.0.0",
+    "dependenciesFile": "Editor/VLPlayFirebaseDependencies.xml"
+}

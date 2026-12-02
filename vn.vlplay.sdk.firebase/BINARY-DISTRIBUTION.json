@@ -1,0 +1,41 @@
+{
+  "format": "precompiled-managed-plugins",
+  "compilerUnity": "6000.0.85f1",
+  "assemblies": [
+    {
+      "package": "firebase",
+      "variant": "Editor",
+      "assembly": "VLPlay.Sdk.Firebase",
+      "sha256": "b1521348f23602b2962d165a6c911b8d803a6b2861cc439b878e9a38c51e7eeb",
+      "bytes": 4096
+    },
+    {
+      "package": "firebase",
+      "variant": "EditorIos",
+      "assembly": "VLPlay.Sdk.Firebase",
+      "sha256": "b1521348f23602b2962d165a6c911b8d803a6b2861cc439b878e9a38c51e7eeb",
+      "bytes": 4096
+    },
+    {
+      "package": "firebase",
+      "variant": "Android",
+      "assembly": "VLPlay.Sdk.Firebase",
+      "sha256": "b1521348f23602b2962d165a6c911b8d803a6b2861cc439b878e9a38c51e7eeb",
+      "bytes": 4096
+    },
+    {
+      "package": "firebase",
+      "variant": "Ios",
+      "assembly": "VLPlay.Sdk.Firebase",
+      "sha256": "b1521348f23602b2962d165a6c911b8d803a6b2861cc439b878e9a38c51e7eeb",
+      "bytes": 4096
+    },
+    {
+      "package": "firebase",
+      "variant": "Unsupported",
+      "assembly": "VLPlay.Sdk.Firebase",
+      "sha256": "b1521348f23602b2962d165a6c911b8d803a6b2861cc439b878e9a38c51e7eeb",
+      "bytes": 4096
+    }
+  ]
+}

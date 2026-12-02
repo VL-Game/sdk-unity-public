@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- External Dependency Manager for Unity (EDM4U) manifest of the VLPlay Firebase module.
+     Moved out of the core's Editor/VLPlaySDKDependencies.xml in core 1.7.0: the native
+     VLPlay SDK 1.10.0 soft-links Firebase, so a game without this package builds and runs
+     with the feature off. Keep these pins in lockstep with the vendored native SDK. -->
+<dependencies>
+  <androidPackages>
+    <!-- Firebase Analytics — the pin the native VLPlay AAR (1.10.0) compiles against (compileOnly). With this module the Android build writes the Firebase string resources from VLPlaySettings.androidGoogleServicesJsonPath. -->
+    <androidPackage spec="com.google.firebase:firebase-analytics:21.5.1" />
+  </androidPackages>
+  <iosPods>
+    <!-- FirebaseCore only — never the Firebase/Core|Analytics umbrellas, which pull the GoogleUtilities app-delegate swizzler that crashes engine hosts at launch. FirebaseCore configures itself from GoogleService-Info.plist and raises when the app has none. -->
+    <iosPod name="FirebaseCore" version="~&gt; 12.12" />
+  </iosPods>
+</dependencies>

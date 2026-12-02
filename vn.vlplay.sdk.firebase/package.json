@@ -1,0 +1,20 @@
+{
+  "name": "vn.vlplay.sdk.firebase",
+  "version": "0.1.0",
+  "displayName": "VLPlay — Firebase module",
+  "description": "Firebase for the VLPlay Unity SDK: declares Firebase Analytics (Android) and FirebaseCore (iOS), which the native VLPlay SDK soft-links, and tells the core the vendor is in the build. Needs vn.vlplay.sdk 1.7.0 or later.",
+  "unity": "2021.3",
+  "dependencies": {
+    "vn.vlplay.sdk": "1.7.0"
+  },
+  "keywords": [
+    "vlplay",
+    "firebase",
+    "analytics"
+  ],
+  "author": {
+    "name": "VL Play",
+    "email": "dev@vlplay.vn",
+    "url": "https://sdk.vlplay.vn"
+  }
+}
