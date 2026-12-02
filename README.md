@@ -1,14 +1,23 @@
 # VLPlay Unity SDK Binary Distribution
 
-Core **1.6.3** (2026-10-31), native **1.9.8**, AdMob provider **0.1.1**. Core **1.6.2** (native 1.9.6)
-stays available at tag `vn.vlplay.sdk/1.6.2`. C# implementation is shipped as
+Core **1.7.0** (2026-12-02), native **1.10.0**, AdMob provider **0.1.1**. Core **1.6.4** (native 1.9.8)
+stays available at tag `vn.vlplay.sdk/1.6.4`. C# implementation is shipped as
 platform-selected precompiled DLLs. No SDK C# source, assembly definitions or debug symbols.
 Native iOS bridge glue is compiled by Unity/Xcode. DLLs can be decompiled; never embed credentials.
 
 Install core in Unity Package Manager through this public Git URL:
 
 ```text
-https://github.com/VL-Game/sdk-unity-public.git?path=/vn.vlplay.sdk#vn.vlplay.sdk/1.6.3
+https://github.com/VL-Game/sdk-unity-public.git?path=/vn.vlplay.sdk#vn.vlplay.sdk/1.7.0
+```
+
+From 1.7.0, AppsFlyer, OneSignal and Firebase are separate modules. Add the module of every vendor
+your game uses (a 1.6.x game that adds none loses all three):
+
+```text
+https://github.com/VL-Game/sdk-unity-public.git?path=/vn.vlplay.sdk.tracking.appsflyer#vn.vlplay.sdk.tracking.appsflyer/0.1.0
+https://github.com/VL-Game/sdk-unity-public.git?path=/vn.vlplay.sdk.push.onesignal#vn.vlplay.sdk.push.onesignal/0.1.0
+https://github.com/VL-Game/sdk-unity-public.git?path=/vn.vlplay.sdk.firebase#vn.vlplay.sdk.firebase/0.1.0
 ```
 
 For AdMob, import Google's official Unity plugin 11.3.0 after core, then add:
