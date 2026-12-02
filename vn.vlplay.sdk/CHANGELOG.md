@@ -1,5 +1,72 @@
 # Changelog
 
+## [Unreleased]
+
+## [1.7.1] — 2026-12-02
+
+Bundles the released VLPlay Android and iOS SDKs **1.10.1** (iOS signed by VIET LONG GAME PLAY,
+462B6755C9).
+
+- Vendors **native 1.10.1** (tag `core/v1.10.1`; Android `853bf76`, AAR sha256 `c40ce444…`;
+  iOS `3bcbf20`, xcframework zip sha256 `9b3de7b1…`): the anti-addiction time-up hand-over and
+  snapshot the two APIs below bind to, and `DebugForceAntiAddiction` on iOS after
+  `SetVerboseLogging(true)`.
+- **No "Call VLPlaySDK.Init() first." at launch.** Native starts with the app and can emit a
+  notice (or its clear) before the game calls `Init()`; `VLPlayCallbacks` used to read the bridge
+  through the logging accessor, so every early notice logged that error (three lines in the 1.7.0
+  QA run) and the notice was lost. Callbacks now read the bridge silently; the latest notice the
+  SDK must draw is held and drawn once by `Init()`. Any later notice or clear replaces or drops the
+  held one, even when the game subscribed to `OnNotice`/`OnNoticeCleared` in between, so `Init()`
+  never draws an obsolete banner; and a clear (or a notice the game now draws) takes down a banner
+  the SDK drew before the game subscribed. The SDK's banner comes down before the game's
+  `OnNotice`/`OnNoticeCleared` handler runs, so a handler that throws (its UI gone with the old
+  scene) is logged and no longer leaves the SDK banner on screen. On iOS the bridge also holds the latest notice native
+  emits during launch, before Unity has created its receiver (a clear drops it), and hands it over
+  once when `Init()` opens the channel. Native events that need the bridge before `Init()`
+  (anti-addiction time-up and snapshot) are still dropped, now without the error.
+- **`VLPlayEvents.OnAntiAddictionTimeUp` — the game can end the session itself when
+  anti-addiction time is up.** Only when the CMS anti-addiction option "SDK tự đăng xuất khi
+  hết giờ" is off (`forceSignOut: false`, Hub `AA-FORCE-SIGNOUT-TOGGLE`); the default stays
+  the SDK's own notice + sign-out. Subscribing is the opt-in: the wrapper registers with the
+  native SDK only while the event has a subscriber, so installing the package opts no game in.
+  The payload `VLPlayAntiAddictionTimeUp` carries `kickReason`, `remainingMinutesToday`,
+  `remainingSessionMinutes`, `cooldownUntil`, `nextCurfewStart`, `warningMessage`, verbatim.
+  The game must call `VLPlaySDK.CompleteAntiAddictionTimeUp(timeUp)` within 60 seconds of receiving
+  the event, or the SDK signs the player out
+  itself (notice + `OnSignOut` + `OnAntiAddictionKick`). `OnAntiAddictionKick` keeps meaning
+  "the SDK signed the player out". The warning is unchanged. Editor: `DebugForceAntiAddiction(true)`
+  raises the time-up while subscribed.
+- **`VLPlaySDK.GetAntiAddictionSnapshot()` + `VLPlayEvents.OnAntiAddictionSnapshot` — the game
+  can show the time left itself.** `VLPlayAntiAddictionSnapshot` is the last status-poll or
+  heartbeat answer for the signed-in player: `remainingMinutesToday`, `remainingSessionMinutes`,
+  `currentSessionMinutes`, `remainingSecondsToday`, `remainingSessionSeconds`, `shouldWarn`,
+  `shouldKick`, `kickReason`, `isCurfewActive`, `nextCurfewStart`, `cooldownUntil`, `warningMessage`
+  and `receivedAtUnixMs`. A snapshot, not a clock: count down from `receivedAtUnixMs`. Values the
+  answer did not carry stay "not known" (`-1`, `false`, `""`) — today's heartbeat carries no session
+  minutes and no curfew fields until the server adds them. The event fires on every answer (not only
+  changes), on the main thread, in both `forceSignOut` modes; it is registered with native only while
+  it has a subscriber, and it changes nothing the SDK does. The getter is null before the first
+  answer and after sign-out. `GetAntiAddictionStatus()` is unchanged. Editor: a mock snapshot at
+  sign-in and before each `DebugForceAntiAddiction`.
+- The two anti-addiction APIs above need native 1.10.1 or newer, which this package vendors
+  (`VLPlaySDKManager$AntiAddictionTimeUpListener`, `$AntiAddictionSnapshotListener`,
+  `getAntiAddictionSnapshot()` / `-sdkManagerAntiAddictionTimeUp:`,
+  `-sdkManagerAntiAddictionSnapshot:`, `-antiAddictionSnapshot`); `tools/verify-native-bindings.sh`
+  refuses an older vendored native. Against an older native, subscribing logs the same
+  warning on Android and iOS, removing the subscriber logs nothing on either, and the SDK keeps
+  signing out itself. On iOS the bridge claims the time-up and snapshot callbacks only while the
+  event has a subscriber: after the last one leaves, `-respondsToSelector:` answers NO (a native
+  that checks at delivery takes the time-up over itself) and a late call reaches C# no more.
+- iOS bridge: every JSON string it builds and hands on at once (events, replies, getters such as
+  `GetAntiAddictionSnapshot()`) is now released by the autorelease pool when the file is compiled
+  without ARC too; the Unity export compiles it with ARC, where nothing changes. The same now holds
+  for push deep-links: the bridge owns only the link parked before `Init()`, until a newer tap
+  replaces it or `Init()` hands it over once, and releases it then; a link sent live is released by
+  the pool. Delivery is unchanged (newest parked link once, then every live link).
+- `VLPlaySDK.DebugForceAntiAddiction` doc comment states the condition for both platforms: on a
+  device it runs only with a DEBUG native build or after `SetVerboseLogging(true)` (iOS from native
+  1.10.1; Android since 1.1.5); in the Editor it is a mock.
+
 ## [1.7.0] — 2026-12-02
 
 Bundles the released VLPlay Android and iOS SDKs **1.10.0** (iOS signed by VIET LONG GAME PLAY,

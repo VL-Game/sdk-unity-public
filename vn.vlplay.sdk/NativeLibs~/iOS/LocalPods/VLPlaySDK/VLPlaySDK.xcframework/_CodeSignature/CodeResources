@@ -6,15 +6,15 @@
 	<dict>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/AntiAddictionConfig.h</key>
 		<data>
-		oDx/MSUntdOuWA8sG66WsN5lVSc=
+		Bis92ZbOXrnL5ZrKLwFCVPZwlhE=
 		</data>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/AntiAddictionManager.h</key>
 		<data>
-		1Fk1LK/aXvpB0Z/y1Uz37JdI6pY=
+		WNcyLlnM1Blq5M6zRmjm+RXJllI=
 		</data>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/AntiAddictionStatus.h</key>
 		<data>
-		vHeNDDmxV7JCPgTuUxg8Skp3TMA=
+		uwIRRC9fc8WUzzAzt8MJOGHu0y4=
 		</data>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/AppsFlyerHelper.h</key>
 		<data>
@@ -22,7 +22,7 @@
 		</data>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/Constants.h</key>
 		<data>
-		WqjyNOWNFym4LEB6Zc4r9k5PKRc=
+		EtaNe5Z8op8UEP411KhfEqA99ns=
 		</data>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/Global.h</key>
 		<data>
@@ -90,7 +90,7 @@
 		</data>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/VLPlaySDKManager.h</key>
 		<data>
-		DbVhf8SkI8D/gliMXC2xTJk0bcY=
+		cc9BoXjuHKNBVmGRlOEEc8oaVKE=
 		</data>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/VLPlaySdkConfig.h</key>
 		<data>
@@ -142,7 +142,7 @@
 		</data>
 		<key>ios-arm64/VLPlaySDK.framework/VLPlaySDK</key>
 		<data>
-		14Ssz/V0hAzTzGaVoytSAVGE+2E=
+		wfjzu2kaVHonThoG0lyvGA9IMCU=
 		</data>
 		<key>ios-arm64/VLPlaySDK.framework/VLPlaySDKResource.bundle/CCCD-icon@2x.png</key>
 		<data>
@@ -778,15 +778,15 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/AntiAddictionConfig.h</key>
 		<data>
-		oDx/MSUntdOuWA8sG66WsN5lVSc=
+		Bis92ZbOXrnL5ZrKLwFCVPZwlhE=
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/AntiAddictionManager.h</key>
 		<data>
-		1Fk1LK/aXvpB0Z/y1Uz37JdI6pY=
+		WNcyLlnM1Blq5M6zRmjm+RXJllI=
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/AntiAddictionStatus.h</key>
 		<data>
-		vHeNDDmxV7JCPgTuUxg8Skp3TMA=
+		uwIRRC9fc8WUzzAzt8MJOGHu0y4=
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/AppsFlyerHelper.h</key>
 		<data>
@@ -794,7 +794,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/Constants.h</key>
 		<data>
-		WqjyNOWNFym4LEB6Zc4r9k5PKRc=
+		EtaNe5Z8op8UEP411KhfEqA99ns=
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/Global.h</key>
 		<data>
@@ -862,7 +862,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/VLPlaySDKManager.h</key>
 		<data>
-		DbVhf8SkI8D/gliMXC2xTJk0bcY=
+		cc9BoXjuHKNBVmGRlOEEc8oaVKE=
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/VLPlaySdkConfig.h</key>
 		<data>
@@ -930,7 +930,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/VLPlaySDK</key>
 		<data>
-		yNEgIr9ojGfP1vPR1/IK3rM8ELI=
+		mluBwo0OMWFRl8InQhTURSuXyXw=
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/VLPlaySDKResource.bundle/CCCD-icon@2x.png</key>
 		<data>
@@ -1562,7 +1562,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/_CodeSignature/CodeDirectory</key>
 		<data>
-		SYJMuuiH7cdPsG/jAK+FzyiMYrQ=
+		eM9mXPCo2w0Jl6r/O0Ff3n1Myzk=
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/_CodeSignature/CodeRequirements</key>
 		<data>
@@ -1570,11 +1570,11 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/_CodeSignature/CodeRequirements-1</key>
 		<data>
-		w6kgso/SyZQSzQXxcEy9KqG5whM=
+		I4ftwa4n6e/8d8DyUlfiq8QE8KY=
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/_CodeSignature/CodeResources</key>
 		<data>
-		h5yyaZOTdeRnlei4krchm8sRkk0=
+		xUkR1JK7A4Ihl39OREeI9wZb0QY=
 		</data>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/_CodeSignature/CodeSignature</key>
 		<data>
@@ -1591,33 +1591,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			oDx/MSUntdOuWA8sG66WsN5lVSc=
+			Bis92ZbOXrnL5ZrKLwFCVPZwlhE=
 			</data>
 			<key>hash2</key>
 			<data>
-			n79th3LT1F70MtDDGDgBsBw8z53Pt+KcmdHwl/bC2ec=
+			3mGaCHUt/Z6J6d3rrp6pUQ+81ggKDS68vDZ/Xsei0Ms=
 			</data>
 		</dict>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/AntiAddictionManager.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			1Fk1LK/aXvpB0Z/y1Uz37JdI6pY=
+			WNcyLlnM1Blq5M6zRmjm+RXJllI=
 			</data>
 			<key>hash2</key>
 			<data>
-			z04x57DFADSeRM6Npu9QCOWVid5bkxbWo4s0mCBeTlA=
+			1gG3j69wI40NDvhq1C1OWs0whaOnsAhppBcm1jffBaE=
 			</data>
 		</dict>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/AntiAddictionStatus.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			vHeNDDmxV7JCPgTuUxg8Skp3TMA=
+			uwIRRC9fc8WUzzAzt8MJOGHu0y4=
 			</data>
 			<key>hash2</key>
 			<data>
-			EUCiZ5djHO8HjF4DR68U1sO8+EWYW2wyV84iSZZZ5D4=
+			1bhwxZinXem6Rt5jdMh8GgBPWZLsPXPQOp7TA6aE6nU=
 			</data>
 		</dict>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/AppsFlyerHelper.h</key>
@@ -1635,11 +1635,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			WqjyNOWNFym4LEB6Zc4r9k5PKRc=
+			EtaNe5Z8op8UEP411KhfEqA99ns=
 			</data>
 			<key>hash2</key>
 			<data>
-			AuYcwyVhbo/DdPuqO2p3g1DJRogyv6UCjyDikFVWRKY=
+			23B0VFQNLYyqIyDupOqGgSnXIJLL1dBm/MVCYoVhRn4=
 			</data>
 		</dict>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/Global.h</key>
@@ -1822,11 +1822,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			DbVhf8SkI8D/gliMXC2xTJk0bcY=
+			cc9BoXjuHKNBVmGRlOEEc8oaVKE=
 			</data>
 			<key>hash2</key>
 			<data>
-			xbzejutn1r9w+/EcrTkJRybSgif3rosxbLpUUd3u3Wc=
+			6VTq7YruX2pTGR70JUgKsmXb49FqX292xywszW7RtZQ=
 			</data>
 		</dict>
 		<key>ios-arm64/VLPlaySDK.framework/Headers/VLPlaySdkConfig.h</key>
@@ -1965,11 +1965,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			14Ssz/V0hAzTzGaVoytSAVGE+2E=
+			wfjzu2kaVHonThoG0lyvGA9IMCU=
 			</data>
 			<key>hash2</key>
 			<data>
-			jv2mb8nohGzbhZIYv2k+u/Y1JDCl7UcKnPSB0M+f2ZE=
+			XMPmwThgzJguTa32YWT/s4DyghRsa6Yw1JtU398bcis=
 			</data>
 		</dict>
 		<key>ios-arm64/VLPlaySDK.framework/VLPlaySDKResource.bundle/CCCD-icon@2x.png</key>
@@ -3714,33 +3714,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			oDx/MSUntdOuWA8sG66WsN5lVSc=
+			Bis92ZbOXrnL5ZrKLwFCVPZwlhE=
 			</data>
 			<key>hash2</key>
 			<data>
-			n79th3LT1F70MtDDGDgBsBw8z53Pt+KcmdHwl/bC2ec=
+			3mGaCHUt/Z6J6d3rrp6pUQ+81ggKDS68vDZ/Xsei0Ms=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/AntiAddictionManager.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			1Fk1LK/aXvpB0Z/y1Uz37JdI6pY=
+			WNcyLlnM1Blq5M6zRmjm+RXJllI=
 			</data>
 			<key>hash2</key>
 			<data>
-			z04x57DFADSeRM6Npu9QCOWVid5bkxbWo4s0mCBeTlA=
+			1gG3j69wI40NDvhq1C1OWs0whaOnsAhppBcm1jffBaE=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/AntiAddictionStatus.h</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			vHeNDDmxV7JCPgTuUxg8Skp3TMA=
+			uwIRRC9fc8WUzzAzt8MJOGHu0y4=
 			</data>
 			<key>hash2</key>
 			<data>
-			EUCiZ5djHO8HjF4DR68U1sO8+EWYW2wyV84iSZZZ5D4=
+			1bhwxZinXem6Rt5jdMh8GgBPWZLsPXPQOp7TA6aE6nU=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/AppsFlyerHelper.h</key>
@@ -3758,11 +3758,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			WqjyNOWNFym4LEB6Zc4r9k5PKRc=
+			EtaNe5Z8op8UEP411KhfEqA99ns=
 			</data>
 			<key>hash2</key>
 			<data>
-			AuYcwyVhbo/DdPuqO2p3g1DJRogyv6UCjyDikFVWRKY=
+			23B0VFQNLYyqIyDupOqGgSnXIJLL1dBm/MVCYoVhRn4=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/Global.h</key>
@@ -3945,11 +3945,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			DbVhf8SkI8D/gliMXC2xTJk0bcY=
+			cc9BoXjuHKNBVmGRlOEEc8oaVKE=
 			</data>
 			<key>hash2</key>
 			<data>
-			xbzejutn1r9w+/EcrTkJRybSgif3rosxbLpUUd3u3Wc=
+			6VTq7YruX2pTGR70JUgKsmXb49FqX292xywszW7RtZQ=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/Headers/VLPlaySdkConfig.h</key>
@@ -4132,11 +4132,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			yNEgIr9ojGfP1vPR1/IK3rM8ELI=
+			mluBwo0OMWFRl8InQhTURSuXyXw=
 			</data>
 			<key>hash2</key>
 			<data>
-			pikHVekj2QmMpmEe+Tn0ltWnJW0yPAq/dD329ezAYG4=
+			rNKYAQ0yWdEc3vrkOUSPHDjZ9dNejWG66Fcl1Hwjvxc=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/VLPlaySDKResource.bundle/CCCD-icon@2x.png</key>
@@ -5870,11 +5870,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			SYJMuuiH7cdPsG/jAK+FzyiMYrQ=
+			eM9mXPCo2w0Jl6r/O0Ff3n1Myzk=
 			</data>
 			<key>hash2</key>
 			<data>
-			defdnm58ZtoZ0CfZGzV11rVzpwUUXCSFhLql9G5GM28=
+			0S2CcdEWGn6EIVgsoNvHrR0qiBliDfFtx2n8/kzDevU=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/_CodeSignature/CodeRequirements</key>
@@ -5892,22 +5892,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			w6kgso/SyZQSzQXxcEy9KqG5whM=
+			I4ftwa4n6e/8d8DyUlfiq8QE8KY=
 			</data>
 			<key>hash2</key>
 			<data>
-			PXeGDxI8WJDJXiWQk8xJZqN+xkTY2m3IoGWA1e3eedg=
+			w1w3n0UOlJWXEbwlmR8SF/hGLIl1YOhDHsGYZ3UZJcI=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/_CodeSignature/CodeResources</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			h5yyaZOTdeRnlei4krchm8sRkk0=
+			xUkR1JK7A4Ihl39OREeI9wZb0QY=
 			</data>
 			<key>hash2</key>
 			<data>
-			Js/dNTGK+VxoWGZ5Ng6/JGsw67Ob7jg6GSojdOm3QXw=
+			OKYZndQEhiPYcOe5lI1HTVXf5t34NtQsKaF/E/xsXSU=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/VLPlaySDK.framework/_CodeSignature/CodeSignature</key>

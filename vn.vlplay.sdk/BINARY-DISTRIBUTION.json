@@ -6,8 +6,8 @@
       "package": "core",
       "variant": "Editor",
       "assembly": "VLPlay.Sdk",
-      "sha256": "5a5cd1080afc125c2277620fb87cc0ad39b87058c1d8d0b9e227561adae54784",
-      "bytes": 178176
+      "sha256": "b2046ac8c3b1b58e4931f2cc5436f5768217a963c43b69b351b02a0eaad680fe",
+      "bytes": 184832
     },
     {
       "package": "core",
@@ -34,8 +34,8 @@
       "package": "core",
       "variant": "EditorIos",
       "assembly": "VLPlay.Sdk",
-      "sha256": "b297c2783be6da6a3cc0f9c86d69f0f98ba6f3013c2818be0b85f8de706a9acd",
-      "bytes": 178176
+      "sha256": "fd781e1364a8a1058c44557dfa844a74b8c4291983504b9967e1ceea89e749f9",
+      "bytes": 184832
     },
     {
       "package": "core",
@@ -62,22 +62,22 @@
       "package": "core",
       "variant": "Android",
       "assembly": "VLPlay.Sdk",
-      "sha256": "e64a498620655f56bfffbdcde600c165c5e4de403d8e82a42c30848ef657e37c",
-      "bytes": 113664
+      "sha256": "d6d5e38a3ff9d31e938e24149d163c13e271a6203d389120ccf55ad038b3905f",
+      "bytes": 122368
     },
     {
       "package": "core",
       "variant": "Ios",
       "assembly": "VLPlay.Sdk",
-      "sha256": "1d5214499e54b52d21b9d7e83eb7e3120ba147c502bd0cbeb95390b03de4c43c",
-      "bytes": 91136
+      "sha256": "31cf4e73913098acdce3e7628a4e333bfefdf93e454c3515141b6f0e4604b937",
+      "bytes": 96768
     },
     {
       "package": "core",
       "variant": "Unsupported",
       "assembly": "VLPlay.Sdk",
-      "sha256": "444a19fcdcf1b12b004a407e493e2a5ab4c0e74244ba7cc90c4cec7868c87b5a",
-      "bytes": 89088
+      "sha256": "8cded41519c65b0770fb5d4d1d791452f1e4eb9aa2113997f264e2ecb4b9218e",
+      "bytes": 94208
     },
     {
       "package": "core",

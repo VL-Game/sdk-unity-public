@@ -16,6 +16,7 @@
 
 #import <Foundation/Foundation.h>
 #import <objc/message.h>
+#include <atomic>
 
 #if __has_include(<VLPlaySDK/VLPlaySDKManager.h>)
   #import <VLPlaySDK/VLPlaySDKManager.h>
@@ -76,6 +77,19 @@ static char* VLPCopyCString(NSString* str) {
     return buffer;
 }
 
+// Every JSON string the bridge builds and hands on at once (to VLPSend, to a C# getter through
+// VLPCopyCString, to VLPEmitNotice, which copies what it keeps) is returned +0: autoreleased under
+// MRC, plain under ARC. An alloc/init string returned from a helper is +1 and, compiled without
+// ARC, nobody releases it: a game that reads GetAntiAddictionSnapshot() every frame would grow
+// without bound. The Unity export compiles with ARC; the file is correct under both.
+static NSString* VLPStringWithUTF8Data(NSData* data) {
+    NSString* str = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+#if !__has_feature(objc_arc)
+    [str autorelease];
+#endif
+    return str;
+}
+
 // Emits {"evt":..,"payload":..} to VLPlayCallbacks.OnNativeEvent. payload is a
 // (possibly nested-JSON) string; NSJSONSerialization escapes it correctly.
 // Shared, not SDK-gated: a pod-absent build must still be able to answer a request,
@@ -83,7 +97,7 @@ static char* VLPCopyCString(NSString* str) {
 static void VLPSend(NSString* evt, NSString* payload) {
     NSDictionary* env = @{ @"evt": evt ?: @"", @"payload": payload ?: @"" };
     NSData* data = [NSJSONSerialization dataWithJSONObject:env options:0 error:nil];
-    NSString* json = data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"{}";
+    NSString* json = data ? VLPStringWithUTF8Data(data) : @"{}";
     UnitySendMessage("VLPlayCallbacks", "OnNativeEvent", [json UTF8String]);
 }
 
@@ -131,7 +145,7 @@ static void VLPSendAccountReply(int requestId, BOOL ok, int errorCode,
         @"dataJson":     dataJson ?: @"",
     };
     NSData* data = [NSJSONSerialization dataWithJSONObject:reply options:0 error:nil];
-    NSString* json = data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"{}";
+    NSString* json = data ? VLPStringWithUTF8Data(data) : @"{}";
     VLPSend(@"accountResult", json);
 }
 
@@ -153,7 +167,7 @@ static void VLPSendAdsTicketReply(int requestId, BOOL ok, NSString* placementId,
         @"error":       error ?: @"",
     };
     NSData* data = [NSJSONSerialization dataWithJSONObject:dict options:0 error:nil];
-    VLPSend(@"adsRewardTicket", data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"{}");
+    VLPSend(@"adsRewardTicket", data ? VLPStringWithUTF8Data(data) : @"{}");
 }
 
 static void VLPSendAdsStatusReply(int requestId, NSString* nonce, BOOL confirmed, double creditedAmount,
@@ -167,7 +181,7 @@ static void VLPSendAdsStatusReply(int requestId, NSString* nonce, BOOL confirmed
         @"reason":         reason ?: @"",
     };
     NSData* data = [NSJSONSerialization dataWithJSONObject:dict options:0 error:nil];
-    VLPSend(@"adsRewardStatus", data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"{}");
+    VLPSend(@"adsRewardStatus", data ? VLPStringWithUTF8Data(data) : @"{}");
 }
 
 static NSString* VLPErrorMessage(NSError* error) {
@@ -185,8 +199,21 @@ static NSString* VLPErrorMessage(NSError* error) {
 // an NSNotification with no observer goes nowhere, and a tap on a dead app is handled
 // during launch, before Unity's managed side is up. So this buffers until C# opens the
 // channel from VLPlaySDK.Init().
+// The parked link is owned here (+1 under MRC): VLPBuildDeepLinkPayload returns +0 like every
+// other builder, so a link that is sent live is released by the autorelease pool, a parked one
+// is kept by VLPSetPendingDeepLink until a newer one replaces it or the channel opens.
 static NSString* sPendingDeepLinkJSON = nil;
 static BOOL sDeepLinkChannelOpen = NO;
+
+static void VLPSetPendingDeepLink(NSString* json) {
+#if __has_feature(objc_arc)
+    sPendingDeepLinkJSON = [json copy];
+#else
+    NSString* old = sPendingDeepLinkJSON;
+    sPendingDeepLinkJSON = [json copy];
+    [old release];
+#endif
+}
 
 #if VLP_HAS_DEEPLINK
   #define VLP_DL_ACTION_KEY VLPlayDeepLinkActionKey
@@ -242,7 +269,7 @@ static NSString* VLPBuildDeepLinkPayload(NSDictionary* userInfo) {
         @"paramValues": values,
     };
     NSData* data = [NSJSONSerialization dataWithJSONObject:payload options:0 error:nil];
-    return data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : nil;
+    return data ? VLPStringWithUTF8Data(data) : nil;
 }
 
 static void VLPEmitDeepLink(NSString* payload) {
@@ -250,10 +277,43 @@ static void VLPEmitDeepLink(NSString* payload) {
     if (!sDeepLinkChannelOpen) {
         // Newest wins: one tap per launch is the real case, and replaying a stale
         // route after the fact is worse than dropping it.
-        sPendingDeepLinkJSON = payload;
+        VLPSetPendingDeepLink(payload);
         return;
     }
     VLPSend(@"deepLink", payload);
+}
+
+#pragma mark - Notices before the channel opens
+
+// The native SDK installs reachability at launch and can emit "connection lost" (sticky) or its
+// clear from -application:didFinishLaunchingWithOptions:, before Unity has loaded the managed side
+// that owns the VLPlayCallbacks receiver. UnitySendMessage drops on a receiver that does not exist,
+// so until C# opens the channel (VLPlaySDK.Init) the latest notice is held here: a newer notice
+// replaces it, a clear drops it, and opening the channel hands it over once. Outside VLP_HAS_SDK so
+// tools/csharp-harness~/ios-bridge-tests runs it; the delegate methods below only call these two.
+static NSString* sPendingNoticeJSON = nil;
+
+static void VLPSetPendingNotice(NSString* json) {
+#if __has_feature(objc_arc)
+    sPendingNoticeJSON = [json copy];
+#else
+    NSString* old = sPendingNoticeJSON;
+    sPendingNoticeJSON = [json copy];
+    [old release];
+#endif
+}
+
+__attribute__((unused))
+static void VLPEmitNotice(NSString* json) {
+    if (json.length == 0) return;
+    if (!sDeepLinkChannelOpen) { VLPSetPendingNotice(json); return; }
+    VLPSend(@"notice", json);
+}
+
+__attribute__((unused))
+static void VLPEmitNoticeCleared(void) {
+    if (!sDeepLinkChannelOpen) { VLPSetPendingNotice(nil); return; }
+    VLPSend(@"noticeCleared", @"");
 }
 
 #pragma mark - Environment (VLPlaySettings.useStaging)
@@ -281,6 +341,85 @@ static BOOL VLPSandboxFromSdkInfo(NSDictionary* info, BOOL* known) {
                || ([direct isKindOfClass:[NSString class]] && [(NSString*)direct length] > 0);
     if (known) *known = usable;
     return usable ? ![direct boolValue] : NO;
+}
+
+// ---- Anti-addiction time-up (forceSignOut false; native after 1.10.0) ----
+// The native SDK hands a session over only to a delegate that implements
+// -sdkManagerAntiAddictionTimeUp:. Every Unity game shares this one delegate, so it answers
+// -respondsToSelector: for that method only while C# has a subscriber to
+// VLPlayEvents.OnAntiAddictionTimeUp — otherwise installing the package would opt every game in.
+static std::atomic<bool> sVLPTimeUpHandled{false};
+
+// KVC readers for the native VLPlayAntiAddictionTimeUp. By key, not by type: the class exists only
+// in natives after 1.10.0 and this file must still compile against older headers.
+__attribute__((unused))
+static NSString* VLPKvcString(id obj, NSString* key) {
+    id v = obj ? [obj valueForKey:key] : nil;
+    return [v isKindOfClass:[NSString class]] ? (NSString*)v : @"";
+}
+
+__attribute__((unused))
+static NSInteger VLPKvcInt(id obj, NSString* key) {
+    id v = obj ? [obj valueForKey:key] : nil;
+    return [v respondsToSelector:@selector(integerValue)] ? [v integerValue] : -1;
+}
+
+// The C# VLPlayAntiAddictionTimeUp JSON. Pure and Foundation-only, outside VLP_HAS_SDK so
+// tools/csharp-harness~/ios-bridge-tests runs it on a fixture. Keys match VLPlayCallbacks "aaTimeUp"
+// and the Android TimeUpProxy; absent strings become "" there too.
+__attribute__((unused))
+static NSString* VLPTimeUpJSON(id timeUp) {
+    NSDictionary* dict = @{
+        @"sessionGeneration":       @(VLPKvcInt(timeUp, @"sessionGeneration")),
+        @"kickReason":              VLPKvcString(timeUp, @"kickReason"),
+        @"remainingMinutesToday":   @(VLPKvcInt(timeUp, @"remainingMinutesToday")),
+        @"remainingSessionMinutes": @(VLPKvcInt(timeUp, @"remainingSessionMinutes")),
+        @"cooldownUntil":           VLPKvcString(timeUp, @"cooldownUntil"),
+        @"nextCurfewStart":         VLPKvcString(timeUp, @"nextCurfewStart"),
+        @"warningMessage":          VLPKvcString(timeUp, @"warningMessage"),
+    };
+    NSData* data = [NSJSONSerialization dataWithJSONObject:dict options:NSJSONWritingSortedKeys error:nil];
+    return data ? VLPStringWithUTF8Data(data) : @"{}";
+}
+
+// ---- Anti-addiction snapshot (every status/heartbeat answer; native after 1.10.0) ----
+// Same rule as the time-up: the shared delegate answers -respondsToSelector: for
+// -sdkManagerAntiAddictionSnapshot: only while C# has a subscriber to VLPlayEvents.OnAntiAddictionSnapshot.
+static std::atomic<bool> sVLPSnapshotHandled{false};
+
+__attribute__((unused))
+static BOOL VLPKvcBool(id obj, NSString* key) {
+    id v = obj ? [obj valueForKey:key] : nil;
+    return [v respondsToSelector:@selector(boolValue)] ? [v boolValue] : NO;
+}
+
+// The C# VLPlayAntiAddictionSnapshot JSON from a native VLPlayAntiAddictionSnapshot, by key (the class
+// exists only in natives after 1.10.0). Pure and Foundation-only, outside VLP_HAS_SDK so
+// tools/csharp-harness~/ios-bridge-tests runs it on a fixture. Keys match the Android SnapshotProxy;
+// nil strings become "" there too, and receivedAt (NSDate) becomes Unix milliseconds.
+__attribute__((unused))
+static NSString* VLPSnapshotJSON(id snapshot) {
+    id at = snapshot ? [snapshot valueForKey:@"receivedAt"] : nil;
+    long long ms = [at isKindOfClass:[NSDate class]] ? (long long)llround([(NSDate*)at timeIntervalSince1970] * 1000.0) : 0;
+    NSDictionary* dict = @{
+        @"sessionGeneration":       @(VLPKvcInt(snapshot, @"sessionGeneration")),
+        @"monitoringGeneration":    @(VLPKvcInt(snapshot, @"monitoringGeneration")),
+        @"remainingMinutesToday":   @(VLPKvcInt(snapshot, @"remainingMinutesToday")),
+        @"remainingSessionMinutes": @(VLPKvcInt(snapshot, @"remainingSessionMinutes")),
+        @"currentSessionMinutes":   @(VLPKvcInt(snapshot, @"currentSessionMinutes")),
+        @"remainingSecondsToday":   @(VLPKvcInt(snapshot, @"remainingSecondsToday")),
+        @"remainingSessionSeconds": @(VLPKvcInt(snapshot, @"remainingSessionSeconds")),
+        @"shouldWarn":              @(VLPKvcBool(snapshot, @"shouldWarn")),
+        @"shouldKick":              @(VLPKvcBool(snapshot, @"shouldKick")),
+        @"kickReason":              VLPKvcString(snapshot, @"kickReason"),
+        @"isCurfewActive":          @(VLPKvcBool(snapshot, @"curfewActive")),
+        @"nextCurfewStart":         VLPKvcString(snapshot, @"nextCurfewStart"),
+        @"cooldownUntil":           VLPKvcString(snapshot, @"cooldownUntil"),
+        @"warningMessage":          VLPKvcString(snapshot, @"warningMessage"),
+        @"receivedAtUnixMs":        @(ms),
+    };
+    NSData* data = [NSJSONSerialization dataWithJSONObject:dict options:NSJSONWritingSortedKeys error:nil];
+    return data ? VLPStringWithUTF8Data(data) : @"{}";
 }
 
 #if VLP_HAS_SDK
@@ -327,7 +466,7 @@ static NSString* VLPUserJSON(id user) {
     NSError* err = nil;
     NSData* data = [NSJSONSerialization dataWithJSONObject:dict options:0 error:&err];
     if (!data) return @"";
-    return [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    return VLPStringWithUTF8Data(data);
 }
 
 // iOS has no single orientation setter: the SDK exposes two
@@ -383,8 +522,32 @@ static int VLPOrientationForMask(UIInterfaceOrientationMask mask) {
         @"cooldownUntil": cooldownUntil ?: @"",
     };
     NSData* data = [NSJSONSerialization dataWithJSONObject:kick options:0 error:nil];
-    NSString* json = data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"{}";
+    NSString* json = data ? VLPStringWithUTF8Data(data) : @"{}";
     VLPSend(@"aaKick", json);
+}
+
+// forceSignOut false: time is up and the game ends the session itself (VLPlayEvents.OnAntiAddictionTimeUp).
+// `id`, not the native type, so the file compiles against natives that predate it. The native SDK's
+// 60-second fallback runs whatever happens on the C# side.
+- (void)sdkManagerAntiAddictionTimeUp:(id)timeUp {
+    // -respondsToSelector: already answers NO without a subscriber; a native that sends anyway
+    // (one that checked before the game's last unsubscribe) gets nothing either, so C# never
+    // holds a time-up no handler asked for and the native fallback stays the SDK's.
+    if (!sVLPTimeUpHandled) return;
+    VLPSend(@"aaTimeUp", VLPTimeUpJSON(timeUp));
+}
+
+// Every anti-addiction status/heartbeat answer (VLPlayEvents.OnAntiAddictionSnapshot). `id` for the
+// same reason as the time-up.
+- (void)sdkManagerAntiAddictionSnapshot:(id)snapshot {
+    if (!sVLPSnapshotHandled) return;  // same rule as the time-up
+    VLPSend(@"aaSnapshot", VLPSnapshotJSON(snapshot));
+}
+
+- (BOOL)respondsToSelector:(SEL)selector {
+    if (selector == @selector(sdkManagerAntiAddictionTimeUp:)) return sVLPTimeUpHandled;
+    if (selector == @selector(sdkManagerAntiAddictionSnapshot:)) return sVLPSnapshotHandled;
+    return [super respondsToSelector:selector];
 }
 
 // User-facing notices (native v1.3.3+). The SDK stopped drawing its own top
@@ -399,12 +562,12 @@ static int VLPOrientationForMask(UIInterfaceOrientationMask mask) {
         @"sticky":  @(sticky),
     };
     NSData* data = [NSJSONSerialization dataWithJSONObject:notice options:0 error:nil];
-    NSString* json = data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"{}";
-    VLPSend(@"notice", json);
+    NSString* json = data ? VLPStringWithUTF8Data(data) : @"{}";
+    VLPEmitNotice(json);  // held until C# opens the channel (see VLPEmitNotice)
 }
 
 - (void)sdkManagerDidClearNotice {
-    VLPSend(@"noticeCleared", @"");
+    VLPEmitNoticeCleared();
 }
 // sdkManagerSupportTicketCreated: / ProfileUpdated: / IdentityVerified have no
 // C# event surface in v1 — intentionally not implemented.
@@ -527,11 +690,92 @@ void VLPlayUnity_Init(void) {
 // Called once C# can receive: UnitySendMessage silently drops on a target that does
 // not exist yet, so anything the SDK routed before this point was parked rather than
 // sent. Not gated on VLP_HAS_SDK — pod-absent it simply finds nothing parked.
+// Releases the parked push deep-link and the latest parked notice, each once; a second call
+// finds nothing left.
 void VLPlayUnity_OpenDeepLinkChannel(void) {
     sDeepLinkChannelOpen = YES;
-    NSString* pending = sPendingDeepLinkJSON;
+    NSString* pending = sPendingDeepLinkJSON;  // owned (+1 under MRC) — handed over, then released
     sPendingDeepLinkJSON = nil;
     if (pending.length > 0) VLPSend(@"deepLink", pending);
+    NSString* notice = sPendingNoticeJSON;  // owned (+1 under MRC) — handed over, then released
+    sPendingNoticeJSON = nil;
+    if (notice.length > 0) VLPSend(@"notice", notice);
+#if !__has_feature(objc_arc)
+    [pending release];
+    [notice release];
+#endif
+}
+
+// True while C# has a subscriber to VLPlayEvents.OnAntiAddictionTimeUp. The flag is plain state.
+// Returns whether the linked native can hand the time-up over at all (natives after 1.10.0); C#
+// logs the same warning Android does when it cannot. Pod-absent there is no native: false.
+bool VLPlayUnity_SetAntiAddictionTimeUpHandled(bool handled) {
+    sVLPTimeUpHandled = handled;
+#if VLP_HAS_SDK
+    return [[VLPlaySDKManager defaultManager]
+               respondsToSelector:sel_registerName("completeAntiAddictionTimeUpForSession:")];
+#else
+    return false;
+#endif
+}
+
+// True while C# has a subscriber to VLPlayEvents.OnAntiAddictionSnapshot. Returns whether the linked
+// native emits snapshots (natives after 1.10.0), as for the time-up.
+bool VLPlayUnity_SetAntiAddictionSnapshotHandled(bool handled) {
+    sVLPSnapshotHandled = handled;
+#if VLP_HAS_SDK
+    return [[VLPlaySDKManager defaultManager] respondsToSelector:sel_registerName("antiAddictionSnapshot")];
+#else
+    return false;
+#endif
+}
+
+// -[VLPlaySDKManager antiAddictionSnapshot] as VLPlayAntiAddictionSnapshot JSON, or NULL (none yet,
+// signed out, or a native of 1.10.0 or older — resolved at run time so older headers still compile).
+char* VLPlayUnity_GetAntiAddictionSnapshotJson(void) {
+#if VLP_HAS_SDK
+    VLPlaySDKManager* mgr = [VLPlaySDKManager defaultManager];
+    SEL sel = sel_registerName("antiAddictionSnapshot");
+    if (![mgr respondsToSelector:sel]) return NULL;
+    id snapshot = ((id (*)(id, SEL))objc_msgSend)(mgr, sel);
+    if (!snapshot) return NULL;
+    return VLPCopyCString(VLPSnapshotJSON(snapshot));
+#else
+    return NULL;
+#endif
+}
+
+bool VLPlayUnity_IsAntiAddictionTimeUpCurrent(int64_t session) {
+#if VLP_HAS_SDK
+    VLPlaySDKManager* mgr = [VLPlaySDKManager defaultManager];
+    SEL sel = sel_registerName("isAntiAddictionTimeUpCurrent:");
+    return [mgr respondsToSelector:sel] && ((BOOL (*)(id, SEL, NSUInteger))objc_msgSend)(mgr, sel, (NSUInteger)session);
+#else
+    return false;
+#endif
+}
+
+bool VLPlayUnity_IsAntiAddictionSnapshotCurrent(int64_t session, int64_t cycle) {
+#if VLP_HAS_SDK
+    AntiAddictionManager* aa = [AntiAddictionManager shared];
+    SEL sel = sel_registerName("isSnapshotCurrentForSession:monitoringGeneration:");
+    return [aa respondsToSelector:sel]
+        && ((BOOL (*)(id, SEL, NSUInteger, NSUInteger))objc_msgSend)(aa, sel, (NSUInteger)session, (NSUInteger)cycle);
+#else
+    return false;
+#endif
+}
+
+void VLPlayUnity_CompleteAntiAddictionTimeUp(int64_t session) {
+#if VLP_HAS_SDK
+    dispatch_block_t complete = ^{
+        VLPlaySDKManager* mgr = [VLPlaySDKManager defaultManager];
+        SEL sel = sel_registerName("completeAntiAddictionTimeUpForSession:");
+        if ([mgr respondsToSelector:sel]) ((BOOL (*)(id, SEL, NSUInteger))objc_msgSend)(mgr, sel, (NSUInteger)session);
+    };
+    if ([NSThread isMainThread]) complete();
+    else dispatch_async(dispatch_get_main_queue(), complete);
+#endif
 }
 
 void VLPlayUnity_SignIn(void) {
@@ -634,7 +878,7 @@ char* VLPlayUnity_GetAntiAddictionStatusJson(void) {
     };
     NSData* data = [NSJSONSerialization dataWithJSONObject:dict options:0 error:nil];
     if (!data) return NULL;
-    return VLPCopyCString([[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+    return VLPCopyCString(VLPStringWithUTF8Data(data));
 #else
     return NULL;
 #endif
@@ -711,7 +955,7 @@ char* VLPlayUnity_GetConfigJson(void) {
     if (!cfg || ![NSJSONSerialization isValidJSONObject:cfg]) return NULL;
     NSData* data = [NSJSONSerialization dataWithJSONObject:cfg options:0 error:nil];
     if (!data) return NULL;
-    return VLPCopyCString([[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+    return VLPCopyCString(VLPStringWithUTF8Data(data));
 #else
     return NULL;
 #endif
@@ -797,7 +1041,7 @@ static void VLPSendCatalogReply(int requestId, NSArray* packages, int errorCode,
         @"errorMessage": errorMessage ?: @"",
     };
     NSData* data = [NSJSONSerialization dataWithJSONObject:reply options:0 error:nil];
-    NSString* json = data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"";
+    NSString* json = data ? VLPStringWithUTF8Data(data) : @"";
     VLPSend(@"productCatalog", json);
 }
 
@@ -847,7 +1091,7 @@ static void VLPSendPurchaseReply(int requestId, int outcome, NSString* transacti
         @"errorMessage":    errorMessage ?: @"",
     };
     NSData* data = [NSJSONSerialization dataWithJSONObject:reply options:0 error:nil];
-    NSString* json = data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"";
+    NSString* json = data ? VLPStringWithUTF8Data(data) : @"";
     VLPSend(@"purchaseResult", json);
 }
 
@@ -1000,7 +1244,7 @@ static void VLPSendHistoryReply(int requestId, NSArray* transactions, int errorC
         @"errorMessage": errorMessage ?: @"",
     };
     NSData* data = [NSJSONSerialization dataWithJSONObject:reply options:0 error:nil];
-    VLPSend(@"purchaseHistory", data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"");
+    VLPSend(@"purchaseHistory", data ? VLPStringWithUTF8Data(data) : @"");
 }
 
 static void VLPSendRestoreReply(int requestId, NSArray* items, int errorCode, NSString* errorMessage) {
@@ -1012,7 +1256,7 @@ static void VLPSendRestoreReply(int requestId, NSArray* items, int errorCode, NS
         @"errorMessage": errorMessage ?: @"",
     };
     NSData* data = [NSJSONSerialization dataWithJSONObject:reply options:0 error:nil];
-    VLPSend(@"restoreResult", data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding] : @"");
+    VLPSend(@"restoreResult", data ? VLPStringWithUTF8Data(data) : @"");
 }
 
 // One page of IAP history. The SDK maps BE 1049 (empty history) to success + empty

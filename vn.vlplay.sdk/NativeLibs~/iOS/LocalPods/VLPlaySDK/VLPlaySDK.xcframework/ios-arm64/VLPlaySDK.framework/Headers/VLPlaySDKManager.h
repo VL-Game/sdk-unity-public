@@ -19,6 +19,8 @@ typedef NS_ENUM(NSInteger, VLPlayFABTab);
 //#import <FBSDKShareKit/FBSDKSharePhotoContent.h>
 //#import <FBSDKShareKit/FBSDKSharePhoto.h>
 @class VIDUser;
+@class VLPlayAntiAddictionTimeUp;
+@class VLPlayAntiAddictionSnapshot;
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -91,9 +93,11 @@ FOUNDATION_EXPORT NSString *const VLPlayBindProviderApple
 - (void)sdkManagerAntiAddictionWarn:(NSString * _Nullable)warningMessage;
 
 /*!
- @brief Fired when the Decree-147 anti-addiction gate kicks the player. The SDK
-        still shows its own popup and signs the user out when it is acknowledged;
-        this hook is additive (e.g. return to the lobby, stop the game loop).
+ @brief Fired when the SDK has ended the session for anti-addiction: it signs the player out
+        first (`-sdkManagerDidSignOut` fires), then calls this, then
+        shows its own notice — acknowledging the notice only closes it. Additive (e.g. return to
+        the lobby, stop the game loop). Not fired when the game ends the session itself after
+        `-sdkManagerAntiAddictionTimeUp:`.
  @param kickReason    server enum: `curfew` / `daily_limit_reached` /
                       `session_limit_reached` / `cooldown`; nil when absent.
  @param cooldownUntil ISO-8601 instant the forced break ends, for `cooldown`; nil
@@ -101,6 +105,47 @@ FOUNDATION_EXPORT NSString *const VLPlayBindProviderApple
  */
 - (void)sdkManagerAntiAddictionKick:(NSString * _Nullable)kickReason
                       cooldownUntil:(NSString * _Nullable)cooldownUntil;
+
+/*!
+ @brief Lets the game end the session itself when anti-addiction time is up.
+        Only takes effect when the CMS sets the anti-addiction option "SDK tự đăng xuất khi hết
+        giờ" off (`forceSignOut: false`). Then, instead of showing its notice and signing the
+        player out, the SDK calls this once per session (once per period anti-addiction stays on,
+        see below) and leaves the session alone: show your
+        own UI, save what you need, and pass the callback payload to `-completeAntiAddictionTimeUp:`. If the player is still signed in 60
+        seconds after this callback (`VLPlayAAForceSignOutFallbackSeconds`; the time the SDK
+        spends clearing its own screens first is not taken from them), the SDK signs them out itself,
+        exactly as with the option on. A player who signs back in while the server still blocks
+        them is reported again. If the CMS turns anti-addiction off during those seconds, the
+        time-up is withdrawn: the SDK does not sign the player out and
+        `-completeAntiAddictionTimeUp:` returns NO; a time-up after it is turned on again is
+        reported afresh. Before calling this the SDK takes all its anti-addiction screens
+        (warning, reminder, age form, the daily notice) off the presenter and waits until the
+        dismissal has finished — including one the player just tapped OK on — so you can present
+        your UI from inside this callback. If they are still on screen after
+        `VLPlayAAScreensClearSeconds` (3 s), the SDK signs the player out itself instead and this is
+        not called. It goes to the delegate set at that moment; if that one no longer implements
+        it (the Unity wrapper with no subscriber left), the SDK signs out at once. While you own
+        the time-up the SDK presents no age form, reminder or daily notice.
+        With the option on (the default), or when the delegate does not implement this, nothing
+        changes: the SDK shows its notice and signs out. `-sdkManagerAntiAddictionKick:cooldownUntil:`
+        keeps meaning "the SDK signed the player out", so it does not fire when the game signs out
+        itself. Main thread. Parity Android `VLPlaySDKManager.AntiAddictionTimeUpListener`.
+ @param timeUp the server's reason and times, verbatim.
+ */
+- (void)sdkManagerAntiAddictionTimeUp:(VLPlayAntiAddictionTimeUp *)timeUp;
+
+/*!
+ @brief Hears every anti-addiction answer the SDK receives for the signed-in player, so the game
+        can show the time left (a countdown, a "save soon" hint) and prepare before time is up.
+        Called on the main queue after each `/anti-addiction/status` poll and each heartbeat answer
+        (every few minutes), changed or not; it does not change when the SDK asks the server. The
+        values are a snapshot of that answer, not a clock: count down from `snapshot.receivedAt`.
+        Works with the CMS option "SDK tự đăng xuất khi hết giờ" on or off, and changes nothing the
+        SDK does. Read the latest one any time with `-antiAddictionSnapshot`.
+        Parity Android `VLPlaySDKManager.AntiAddictionSnapshotListener`.
+ */
+- (void)sdkManagerAntiAddictionSnapshot:(VLPlayAntiAddictionSnapshot *)snapshot;
 
 /*!
  @brief Fired whenever the SDK has a short user-facing notice to surface —
@@ -349,6 +394,21 @@ static NSInteger const kVLPlayPurchaseErrorMissingDeliveryTarget = -4;
         Use to gate a "link account" / upgrade button in the host UI.
  */
 + (BOOL)isCurrentUserGuest;
+
+/*!
+ @brief The last anti-addiction answer for the player signed in now, or nil (no answer yet, signed
+        out, anti-addiction off). An immutable snapshot of that answer, not a live clock — see
+        `-sdkManagerAntiAddictionSnapshot:`. Any thread.
+        Parity Android `VLPlaySDKManager.getAntiAddictionSnapshot()`.
+ */
+- (nullable VLPlayAntiAddictionSnapshot *)antiAddictionSnapshot;
+
+/// Ends the session represented by the game-owned callback. Returns NO after expiry, a new login,
+/// or once the CMS turned anti-addiction off (the time-up was withdrawn).
+- (BOOL)completeAntiAddictionTimeUp:(VLPlayAntiAddictionTimeUp *)timeUp;
+/// Internal Unity bridge selectors. Games use completeAntiAddictionTimeUp: with the callback object.
+- (BOOL)isAntiAddictionTimeUpCurrent:(NSUInteger)session;
+- (BOOL)completeAntiAddictionTimeUpForSession:(NSUInteger)session;
 
 /*!
  @brief Submit identity verification (Decree 147/2024 compliance) for the currently
@@ -695,10 +755,13 @@ typedef void (^VLPlayRestoreCompletionBlock)(NSInteger restoredCount, NSError * 
 /*!
  @brief Enable verbose AppsFlyer SDK logging (full network sends + responses)
         for diagnostics — e.g. confirming events reach AppsFlyer without a proxy.
- @discussion LOGGING ONLY: does not rename events or change data routing —
-        events still report as production data. Safe to call any time, ideally
-        before `handleApplication:didFinishLaunchingWithOptions:`. Do NOT leave
-        enabled in App Store builds (prints request payloads to the console).
+ @discussion Does not rename events or change data routing — events still report as
+        production data. Safe to call any time, ideally before
+        `handleApplication:didFinishLaunchingWithOptions:`. It also unlocks the anti-addiction QA
+        controls (the Unity wrapper's `DebugForceAntiAddiction`), which do nothing without it in
+        the released SDK; a forced time-up signs the player out for real. Do NOT leave enabled in
+        App Store builds (prints request payloads to the console). Parity Android
+        `VLPlaySDKManager.setVerboseLogging`.
  @param enabled YES to enable AppsFlyer debug logging.
  */
 + (void)setVerboseLogging:(BOOL)enabled;

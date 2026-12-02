@@ -10,6 +10,12 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
+/// Tier 2 of the anti-addiction config (Trung 26/11/2026): may the SDK sign the player out itself
+/// when time is up? The one place the wire name lives — the contract may still rename it (Hub
+/// AA-FORCE-SIGNOUT-TOGGLE). Read from config, status and heartbeat. Parity Android
+/// `AntiAddictionConfig.FIELD_FORCE_SIGN_OUT`.
+FOUNDATION_EXPORT NSString * const VLPlayAAForceSignOutKey;
+
 @interface AntiAddictionAgeGroup : NSObject
 @property (nonatomic, copy, readonly) NSString *name;
 @property (nonatomic, assign, readonly) NSInteger minAge;
@@ -22,6 +28,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) NSInteger healthReminderIntervalMinutes;
 
 @property (nonatomic, assign, readonly) BOOL enabled;
+/// YES unless the server sent `forceSignOut: false`: absent means the SDK signs out, as before.
+@property (nonatomic, assign, readonly) BOOL forceSignOut;
 @property (nonatomic, assign, readonly) NSInteger underageMaxMinutesPerDay;
 @property (nonatomic, assign, readonly) NSInteger underageMaxMinutesPerSession;
 @property (nonatomic, assign, readonly) NSInteger teenMaxMinutesPerDay;
