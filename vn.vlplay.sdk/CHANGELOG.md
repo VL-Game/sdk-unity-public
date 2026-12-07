@@ -2,6 +2,26 @@
 
 ## [Unreleased]
 
+## [1.7.2] — 2026-12-08
+
+Bundles the released VLPlay Android and iOS SDKs **1.10.2** (iOS signed by VIET LONG GAME PLAY,
+462B6755C9). No C# API change; the fixes are in the native screens the SDK draws.
+
+- Vendors **native 1.10.2** (tag `core/v1.10.2`; Android `0e3a56f`, AAR sha256 `0875e8e3…`;
+  iOS `6349249`, xcframework zip sha256 `da7a7204…`).
+- **Android: SDK text fields take keyboard digits and Delete on the first tap.** On some phones
+  (seen on a Redmi K80) the first key press in the identity form, the birth-date popup, login,
+  recovery and account screens was lost. Fields the SDK builds in code keep their framework look,
+  so a Unity activity on a non-AppCompat theme shows them as in 1.7.1.
+- **Age declaration waits for the identity form.** The "declare your birth date" popup no longer
+  opens over, or under, the identity form. After the form closes, the SDK asks the server again and
+  shows the popup only if the birth date is still missing; verifying the identity, which saves the
+  birth date, now ends it without a second question.
+- **Birth-date field:** typing into a full field overwrites from the cursor instead of being
+  ignored; the slashes stay in place (Android and iOS).
+- Modules are unchanged: AppsFlyer, OneSignal, Firebase 0.1.0 and AdMob 0.1.1 work with core 1.7.2.
+- Not device-verified at release time.
+
 ## [1.7.1] — 2026-12-02
 
 Bundles the released VLPlay Android and iOS SDKs **1.10.1** (iOS signed by VIET LONG GAME PLAY,

@@ -6,7 +6,7 @@
       "package": "core",
       "variant": "Editor",
       "assembly": "VLPlay.Sdk",
-      "sha256": "b2046ac8c3b1b58e4931f2cc5436f5768217a963c43b69b351b02a0eaad680fe",
+      "sha256": "3f090431e77f640a93fd42de682e2e89eaaf65581ad5b2f223f9c47305abe418",
       "bytes": 184832
     },
     {
@@ -34,7 +34,7 @@
       "package": "core",
       "variant": "EditorIos",
       "assembly": "VLPlay.Sdk",
-      "sha256": "fd781e1364a8a1058c44557dfa844a74b8c4291983504b9967e1ceea89e749f9",
+      "sha256": "109154983639da23cd60c126b421a500b7c100323e43de95b0944d19e85e78e6",
       "bytes": 184832
     },
     {

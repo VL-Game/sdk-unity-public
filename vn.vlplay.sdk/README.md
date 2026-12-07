@@ -2,7 +2,9 @@
 
 Unity wrapper for the VLPlay native SDKs — auth, IAP, ads (IAA), FAB, anti-addiction (Decree 147), push. Auth, IAP, FAB, anti-addiction and push are a **thin C# bridge** over the released native binaries ([vlgame-sdk-android](https://github.com/VL-Game/vlgame-sdk-android) AAR + [vlgame-sdk-ios](https://github.com/VL-Game/vlgame-sdk-ios) xcframework). IAA is the deliberate exception from 1.6.0: the selected ad network's official Unity plugin runs mediation, while the VLPlay C# core owns reward tickets, CMS gates, reconciliation and ad events; the native ads manager stays off in every Unity build.
 
-> **Unity 1.7.1 (2026-12-02), native 1.10.1.** `VLPlayEvents.OnAntiAddictionTimeUp` + `VLPlaySDK.CompleteAntiAddictionTimeUp` let the game end the session itself when the CMS turns the SDK's own sign-out off; `VLPlaySDK.GetAntiAddictionSnapshot()` + `VLPlayEvents.OnAntiAddictionSnapshot` give the time left; a notice native emits before `Init()` is drawn once by `Init()` and no longer logs "Call VLPlaySDK.Init() first.". Vendor modules **0.1.0** and AdMob module **0.1.1** are unchanged. See the CHANGELOG.
+> **Unity 1.7.2 (2026-12-08), native 1.10.2.** Android SDK fields take keyboard digits and Delete on the first tap; the birth-date popup waits for the identity form and asks the server again after it closes; a full birth-date field is overwritten from the cursor. No C# API change. Vendor modules **0.1.0** and AdMob module **0.1.1** are unchanged. See the CHANGELOG.
+
+> **Previous release: Unity 1.7.1 (2026-12-02), native 1.10.1.** `VLPlayEvents.OnAntiAddictionTimeUp` + `VLPlaySDK.CompleteAntiAddictionTimeUp` let the game end the session itself when the CMS turns the SDK's own sign-out off; `VLPlaySDK.GetAntiAddictionSnapshot()` + `VLPlayEvents.OnAntiAddictionSnapshot` give the time left; a notice native emits before `Init()` is drawn once by `Init()` and no longer logs "Call VLPlaySDK.Init() first.". Vendor modules **0.1.0** and AdMob module **0.1.1** are unchanged. See the CHANGELOG.
 
 > **Previous release: Unity 1.7.0 (2026-12-02), native 1.10.0.** AppsFlyer, OneSignal and Firebase are the modules `vn.vlplay.sdk.tracking.appsflyer`, `vn.vlplay.sdk.push.onesignal` and `vn.vlplay.sdk.firebase` (0.1.0); the core no longer declares them, so a game adds the module of every vendor it uses. `VLPlayPurchaseRequest.roleName` carries the character name of each purchase. AdMob module **0.1.1** is unchanged. See the CHANGELOG and [the vendor modules](https://sdk-docs.vlplay.vn/docs/integration/unity/installation#vendor-modules).
 
@@ -120,9 +122,9 @@ VLPlaySDK.SignIn();                                // opens the native login pop
 | Path | What |
 |---|---|
 | `Runtime/` | C# facade (`VLPlaySDK`, `VLPlayEvents`, `VLPlaySettings`) + per-platform bridges |
-| `Runtime/Plugins/Android/VLPlaySDK.aar` | Native Android SDK (core; native 1.10.1) — stable filename |
+| `Runtime/Plugins/Android/VLPlaySDK.aar` | Native Android SDK (core; native 1.10.2) — stable filename |
 | `Runtime/Plugins/iOS/VLPlayUnityBridge.mm` | extern-C bridge compiled into the Unity-iPhone target |
-| `NativeLibs~/iOS/LocalPods/VLPlaySDK/` | Vendored binary pod: `VLPlaySDK.xcframework` (core; native 1.10.1, signed) + podspec — injected into the EDM4U Podfile by the build post-processor (U1) |
+| `NativeLibs~/iOS/LocalPods/VLPlaySDK/` | Vendored binary pod: `VLPlaySDK.xcframework` (core; native 1.10.2, signed) + podspec — injected into the EDM4U Podfile by the build post-processor (U1) |
 | `Providers~/vn.vlplay.sdk.{tracking.appsflyer,push.onesignal,firebase}` | From 1.7.0: the vendor modules — each its own UPM package with its EDM4U file and a registering bootstrap |
 | `Editor/VLPlaySDKDependencies.xml` | EDM4U manifest (Android maven deps + iOS pods) |
 
@@ -192,4 +194,4 @@ The iOS UI resources need no separate step: since native v1.1.6 the xcframework 
 Verify on the binary rather than the source tree — `javap -classpath <aar>/classes.jar` for the
 Android API surface, `nm -U` + the shipped `Headers/` for the iOS selectors.
 
-Unity **1.7.1** pins **native v1.10.1** (iOS `3bcbf20` / Android `853bf76`). Unity **1.7.0** pins **native v1.10.0** (iOS `90b4ac0` / Android `80d12ad`). Unity **1.6.3 and 1.6.4** pin **native v1.9.8** (iOS `ff5c80b` / Android `c82c7af`). Previous Unity 1.6.2 vendors native 1.9.6. Native 1.9.8 handles first-top-up error `1100` by asking the player to link a verified email or phone. A charged receipt uses `reconcile-receipt`; it does not need account linking. Keep purchases pending until server delivery is confirmed; do not grant items from a local failure or ask the player to buy again.
+Unity **1.7.2** pins **native v1.10.2** (iOS `6349249` / Android `0e3a56f`). Unity **1.7.1** pins **native v1.10.1** (iOS `3bcbf20` / Android `853bf76`). Unity **1.7.0** pins **native v1.10.0** (iOS `90b4ac0` / Android `80d12ad`). Unity **1.6.3 and 1.6.4** pin **native v1.9.8** (iOS `ff5c80b` / Android `c82c7af`). Previous Unity 1.6.2 vendors native 1.9.6. Native 1.9.8 handles first-top-up error `1100` by asking the player to link a verified email or phone. A charged receipt uses `reconcile-receipt`; it does not need account linking. Keep purchases pending until server delivery is confirmed; do not grant items from a local failure or ask the player to buy again.

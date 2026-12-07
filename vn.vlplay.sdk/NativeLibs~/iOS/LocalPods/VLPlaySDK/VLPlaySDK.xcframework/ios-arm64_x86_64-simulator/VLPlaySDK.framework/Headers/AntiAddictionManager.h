@@ -62,6 +62,12 @@ NS_ASSUME_NONNULL_BEGIN
 /// Asks the server for the status now. Foreground only: asked while the app is in the background,
 /// nothing is sent there — the resume polls at once.
 - (void)checkStatusNow;
+/// SDK-internal: -checkStatusNow, and the answer reaches the delegate even if nothing in it changed.
+/// The age form waits for it after the identity form (which may have saved the birth date). Only a
+/// request sent after this call answers it, never one already on the way.
+- (void)checkStatusNowAndDeliver;
+/// SDK-internal: whether `status` is the answer to -checkStatusNowAndDeliver.
+- (BOOL)statusAnswersRequest:(AntiAddictionStatus *)status;
 /// SDK-internal: the SDK calls it with EVERY /sdk/config verdict, also one that arrives while a
 /// player is being monitored (a host forwarding a second launch, a recovered fetch). Parity
 /// Android `applyAntiAddictionVerdict`.
