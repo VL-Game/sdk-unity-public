@@ -2,6 +2,26 @@
 
 ## [Unreleased]
 
+## [1.7.3] — 2026-12-11
+
+Bundles the released VLPlay Android and iOS SDKs **1.10.3** (iOS signed by VIET LONG GAME PLAY,
+462B6755C9). No C# API change.
+
+- Vendors **native 1.10.3** (tag `core/v1.10.3`; Android `ed4a3f7`, AAR sha256 `47149987…`;
+  iOS `4c112d8`, xcframework zip sha256 `7c15a8f8…`).
+- **FAB fixes** (rotation, keyboard, character list) and the images
+  attached to a support ticket. No C# API change for these.
+- **Facebook measurement app.** `VLPlaySettings` gains `fbEventsAppId` and `fbEventsClientToken`
+  (inspector: Platforms, under Facebook App ID). When set, the iOS build writes
+  `FACEBOOK_EVENTS_APP_ID` / `FACEBOOK_EVENTS_CLIENT_TOKEN` into `VLPlaySDK-Info.plist` and the
+  Android build writes `sdk_facebook_events_app_id` / `sdk_facebook_events_client_token` into
+  `res/raw/sdkconfig.xml`, so Facebook App Events can go to a measurement app that is not the
+  login app (for example a game with no Facebook login that runs Meta ads). The CMS
+  `measurement.facebook` block wins once it is sent. Empty fields write nothing: the build is
+  unchanged.
+- Modules are unchanged: AppsFlyer, OneSignal, Firebase 0.1.0 and AdMob 0.1.1 work with core 1.7.3.
+- Not device-verified at release time.
+
 ## [1.7.2] — 2026-12-08
 
 Bundles the released VLPlay Android and iOS SDKs **1.10.2** (iOS signed by VIET LONG GAME PLAY,

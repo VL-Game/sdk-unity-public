@@ -68,6 +68,15 @@ extern NSString * const VLPlayPaymentMethodAppleIAP;     // "apple_iap"
 @property (nonatomic, copy, readonly) NSString *appleBundleId;
 @property (nonatomic, copy, readonly) NSString *appleServicesId;
 
+// Facebook App Events app (MB, FB-MEASUREMENT-APP 10/12/2026) — apart from the sign-in app above.
+// Wire `measurement.facebook.{appId, clientToken, enabled}` (names proposed to BE; the keys live in
+// VLPlayFacebookEvents.h). Tri-state like `fab`: facebookEventsBlockPresent=NO means the CMS has no
+// opinion, so the build-time value or the pre-1.10.3 behaviour applies. Absent `enabled` reads YES.
+@property (nonatomic, assign, readonly) BOOL facebookEventsBlockPresent;
+@property (nonatomic, assign, readonly) BOOL facebookEventsEnabled;
+@property (nonatomic, copy, readonly) NSString *facebookEventsAppId;
+@property (nonatomic, copy, readonly) NSString *facebookEventsClientToken;
+
 // Floating Action Ball (FAB) — CMS-driven overlay config. `fab` block is
 // optional; all keys default off / empty when absent.
 //   fab.enabled  : BOOL — global on/off per game.
